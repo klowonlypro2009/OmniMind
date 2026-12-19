@@ -1,46 +1,49 @@
 # OmniMind
 
-OmniMind is a local-first Android personal memory assistant. Memory storage, retrieval, and optional Qwen3-0.6B inference run on-device.
+OmniMind is a local-first Android personal memory assistant. Memory storage and recall remain on-device. Optional Qwen3-0.6B inference runs locally after the model is imported.
 
-## Import the 0.6.6 source
+## Current source
 
-The repository has its README, changelog, secret-safe `.gitignore`, and Android CI workflow. The Android source package is the remaining import step.
-
-1. Download the sanitized **OmniMind 0.6.6 source ZIP** supplied in the setup conversation.
-2. On GitHub, open this repository and choose **Add file → Upload files**.
-3. Upload the ZIP file to the repository root with the exact name `OmniMind-0.6.6-source.zip`.
-4. Commit the upload to `main`. GitHub Actions will then extract it, run JVM tests, and attempt a debug APK build.
-
-The archive contains the Android project in an `OmniMind/` folder. Its private Code On The Go workspace metadata was excluded. Do not upload local.properties, signing keys, `release.properties`, personal databases, backups, or local model files.
+The current Android project source is **OmniMind 0.6.7**. Upload `OmniMind-0.6.7-source.zip` to the repository root. The ZIP contains the Gradle project under `OmniMind/`.
 
 ## Build locally
 
-Extract the source ZIP and open the extracted `OmniMind/` directory in Android Studio or Code On The Go. Use JDK 17, allow Gradle sync to finish, then run:
+1. Extract the source ZIP and open the `OmniMind/` folder in Android Studio or Code On The Go.
+2. Use JDK 17 and allow Gradle sync to complete.
+3. Run `./gradlew testDebugUnitTest assembleDebug`.
 
-```bash
-./gradlew testDebugUnitTest assembleDebug
-```
+The debug APK is a test artifact, not a production update package.
 
-The debug APK produced by CI is a test artifact, not a production update package.
+## Automatic updates
 
-## Local AI model
+- The app checks the public GitHub Releases feed on startup and offers a manual check in the top-right menu.
+- Updates are downloaded using Android DownloadManager.
+- Before opening Android's package installer, OmniMind verifies the APK against the SHA-256 value in the release notes.
+- Android still requires user approval to install the downloaded package.
+- The updater does not read, upload, replace, or migrate the private SQLite memories database.
 
-The optional Qwen3-0.6B LiteRT-LM model is downloaded separately by the app. It is not bundled in this repository or APK. It is approximately 614 MB and is verified by SHA-256 before import.
+## CI and production releases
+
+- Pushes to `main` that change `OmniMind-0.6.7-source.zip` run unit tests and assemble a debug APK.
+- Pushing a matching version tag such as `v0.6.7` runs the signed release job and publishes a GitHub Release.
+- The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
+- **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
+- Keep the keystore private and maintain a secure offline backup. Never commit it to this public repository.
+
+Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex characters>`. The release workflow writes these lines automatically; the in-app updater refuses to install a release without both.
+
+## Release process
+
+1. Update `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Update `CHANGELOG.md`.
+3. Run tests and review the GitHub Actions debug build.
+4. Push a tag matching the Gradle version (for example, `v0.6.7`).
+5. GitHub Actions signs and publishes the APK.
+6. Installed OmniMind clients discover the update on their next startup or manual update check.
 
 ## Privacy and security
 
-- Do not commit personal memory databases, user backups, local model files, signing keys, `release.properties`, passwords, or API tokens.
-- OmniMind memory data is stored locally on the device.
-- The repository is public. Do not put private or identifying user data in issues, commits, or test fixtures.
-- Backups are not encrypted; keep exported backups private.
-
-## Release and automatic updates
-
-Production APK publishing and the in-app update client require a stable Android release-signing key. Never publish a signing key in this public repository. Configure signing credentials as GitHub Actions secrets before enabling signed release publishing. Android will still ask the user to approve installation through its package installer.
-
-## Current version
-
-- App version: 0.6.6
-- Android application ID: `com.omnimind.app`
-- Minimum Android SDK: 30
-- Compile / target SDK: 36
+- Personal memories are stored locally in the app's private SQLite database.
+- Do not commit local databases, backups, local model files, signing material, passwords, or API tokens.
+- The repository is public. Do not put private user data into issues, commits, or test fixtures.
+- OmniMind backup exports are not encrypted; keep them private.
