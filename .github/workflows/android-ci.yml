@@ -4,21 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "app/**"
-      - "gradle/**"
-      - "gradlew"
-      - "gradle.properties"
-      - "build.gradle.kts"
-      - "settings.gradle.kts"
+      - "OmniMind-0.6.6-source.zip"
+      - ".github/workflows/android-ci.yml"
   pull_request:
     branches: [main]
     paths:
-      - "app/**"
-      - "gradle/**"
-      - "gradlew"
-      - "gradle.properties"
-      - "build.gradle.kts"
-      - "settings.gradle.kts"
+      - "OmniMind-0.6.6-source.zip"
+      - ".github/workflows/android-ci.yml"
   workflow_dispatch:
 
 permissions:
@@ -32,12 +24,8 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Verify Android source exists
-        run: |
-          test -f app/build.gradle.kts
-          test -f gradlew
-          test -f gradle/wrapper/gradle-wrapper.jar
-          chmod +x gradlew
+      - name: Verify source archive
+        run: test -f OmniMind-0.6.6-source.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -51,13 +39,20 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Extract Android project
+        run: |
+          mkdir -p workspace
+          unzip -q OmniMind-0.6.6-source.zip -d workspace
+          test -f workspace/OmniMind/app/build.gradle.kts
+          chmod +x workspace/OmniMind/gradlew
+
       - name: Run unit tests and build debug APK
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew -p workspace/OmniMind testDebugUnitTest assembleDebug --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: OmniMind-debug-${{ github.sha }}
-          path: app/build/outputs/apk/debug/*.apk
+          path: workspace/OmniMind/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
