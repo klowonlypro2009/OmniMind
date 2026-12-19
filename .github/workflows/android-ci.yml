@@ -11,13 +11,15 @@ on:
       - "scripts/**"
       - "README.md"
       - "CHANGELOG.md"
-      - "patches/**"
-      - "scripts/**"
   pull_request:
     branches: [main]
     paths:
       - "OmniMind-0.6.8-source.zip"
       - ".github/workflows/android-ci.yml"
+      - "patches/**"
+      - "scripts/**"
+      - "README.md"
+      - "CHANGELOG.md"
   workflow_dispatch:
     inputs:
       version_tag:
