@@ -148,5 +148,5 @@ jobs:
           name: OmniMind ${{ steps.version.outputs.version_name }}
           body_path: release-notes.md
           files: ${{ steps.release.outputs.apk_name }}
-          draft: false
+          draft: true
           prerelease: false
