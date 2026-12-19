@@ -3,13 +3,14 @@ name: Android CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
     paths:
-      - "OmniMind-0.6.6-source.zip"
+      - "OmniMind-0.6.7-source.zip"
       - ".github/workflows/android-ci.yml"
   pull_request:
     branches: [main]
     paths:
-      - "OmniMind-0.6.6-source.zip"
+      - "OmniMind-0.6.7-source.zip"
       - ".github/workflows/android-ci.yml"
   workflow_dispatch:
 
@@ -17,15 +18,16 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  debug-build:
     name: Test and build debug APK
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Verify source archive
-        run: test -f OmniMind-0.6.6-source.zip
+        run: test -f OmniMind-0.6.7-source.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -42,7 +44,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p workspace
-          unzip -q OmniMind-0.6.6-source.zip -d workspace
+          unzip -q OmniMind-0.6.7-source.zip -d workspace
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
@@ -57,3 +59,95 @@ jobs:
           path: workspace/OmniMind/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  signed-release:
+    name: Build and publish signed release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout tagged source
+        uses: actions/checkout@v4
+
+      - name: Verify source archive
+        run: test -f OmniMind-0.6.7-source.zip
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Extract Android project and read version
+        id: version
+        run: |
+          mkdir -p workspace
+          unzip -q OmniMind-0.6.7-source.zip -d workspace
+          cd workspace/OmniMind
+          VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)"
+          test -n "$VERSION_NAME"
+          test -n "$VERSION_CODE"
+          test "v$VERSION_NAME" = "$GITHUB_REF_NAME"
+          chmod +x gradlew
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Configure existing Android signing key
+        working-directory: workspace/OmniMind
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 secret" && exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD secret" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS secret" && exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD secret" && exit 1)
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > release.keystore
+          test -s release.keystore
+          {
+            echo "storeFile=release.keystore"
+            echo "storePassword=$ANDROID_KEYSTORE_PASSWORD"
+            echo "keyAlias=$ANDROID_KEY_ALIAS"
+            echo "keyPassword=$ANDROID_KEY_PASSWORD"
+          } > release.properties
+
+      - name: Run release tests and build signed APK
+        working-directory: workspace/OmniMind
+        run: ./gradlew testReleaseUnitTest assembleRelease --stacktrace
+
+      - name: Prepare APK and release checksum
+        id: release
+        working-directory: workspace/OmniMind
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OmniMind-v${{ steps.version.outputs.version_name }}.apk"
+          APK_NAME="OmniMind-v${{ steps.version.outputs.version_name }}.apk"
+          APK_SHA256="$(sha256sum "$GITHUB_WORKSPACE/$APK_NAME" | awk '{print $1}')"
+          {
+            echo "## OmniMind ${{ steps.version.outputs.version_name }}"
+            echo
+            echo "Version-Code: ${{ steps.version.outputs.version_code }}"
+            echo "SHA-256: $APK_SHA256"
+            echo
+            echo "This APK was built by GitHub Actions and signed with the configured OmniMind signing key."
+          } > "$GITHUB_WORKSPACE/release-notes.md"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: OmniMind ${{ steps.version.outputs.version_name }}
+          body_path: release-notes.md
+          files: ${{ steps.release.outputs.apk_name }}
+          draft: false
+          prerelease: false
