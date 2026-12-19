@@ -34,7 +34,7 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -47,7 +47,8 @@ jobs:
           chmod +x workspace/OmniMind/gradlew
 
       - name: Run unit tests and build debug APK
-        run: ./gradlew -p workspace/OmniMind testDebugUnitTest assembleDebug --stacktrace
+        working-directory: workspace/OmniMind
+        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
