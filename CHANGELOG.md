@@ -1,13 +1,23 @@
 # Changelog
 
+## 0.6.8 — Faster and more usable local AI
+
+- Warm an already-installed local model in the background after the home screen appears.
+- Try the LiteRT-LM GPU backend first and fall back to CPU if GPU initialization or generation fails.
+- Stream general answers into the result panel while tokens are generated.
+- Keep a short four-turn general conversation so follow-up questions can refer to recent context.
+- Log model-load time, first-token latency, generation duration, and active backend for performance diagnosis.
+- Clean common Markdown markers from model output.
+- Keep memory-recall prompts isolated from general conversation history.
+- Preserve the existing package ID, local memory database, model file, and signing key.
+
 ## 0.6.7 — In-app update checker
 
 - Automatically checks the public GitHub Releases feed on app startup.
 - Adds a manual update check in the top-right menu.
-- Shows release notes before downloading.
 - Downloads update APKs with Android DownloadManager.
-- Verifies the APK SHA-256 before asking Android to install it.
-- Handles Android's per-app install permission and recovers if a download completes while OmniMind is closed.
+- Verifies SHA-256 before opening Android's package installer.
+- Handles the install-unknown-apps permission and completed downloads after app restarts.
 - Leaves the existing memory database and local AI model untouched.
 
 ## 0.6.6 — General Q&A and faster responses
