@@ -4,19 +4,18 @@ OmniMind is a local-first Android personal memory assistant. Memory storage, ret
 
 ## Import the 0.6.6 source
 
-The repository has been initialized with project documentation and CI configuration. The Android project source still needs to be imported from the [OmniMind 0.6.6 source package](https://github.com/klowonlypro2009/OmniMind).
+The repository has its README, changelog, secret-safe `.gitignore`, and Android CI workflow. The Android source package is the remaining import step.
 
-1. Download the sanitized OmniMind 0.6.6 project ZIP supplied with the setup instructions.
-2. Extract it. It contains an `OmniMind/` folder.
-3. Open that folder and select its contents, including hidden files such as `.gitignore` and the `gradle/` folder.
-4. Upload those contents to the **repository root** (the same level as this README). Do not upload the enclosing `OmniMind/` folder itself.
-5. Do not upload `.cg/`, local.properties, signing keys, `release.properties`, personal databases, backups, or local model files.
+1. Download the sanitized **OmniMind 0.6.6 source ZIP** supplied in the setup conversation.
+2. On GitHub, open this repository and choose **Add file → Upload files**.
+3. Upload the ZIP file to the repository root with the exact name `OmniMind-0.6.6-source.zip`.
+4. Commit the upload to `main`. GitHub Actions will then extract it, run JVM tests, and attempt a debug APK build.
 
-After the project files are in the repository root, GitHub Actions will run the JVM tests and build a debug APK.
+The archive contains the Android project in an `OmniMind/` folder. Its private Code On The Go workspace metadata was excluded. Do not upload local.properties, signing keys, `release.properties`, personal databases, backups, or local model files.
 
 ## Build locally
 
-Use JDK 17, open the repository root as an Android project, allow Gradle sync to finish, then run:
+Extract the source ZIP and open the extracted `OmniMind/` directory in Android Studio or Code On The Go. Use JDK 17, allow Gradle sync to finish, then run:
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
