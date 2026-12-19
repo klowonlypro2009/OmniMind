@@ -2,20 +2,27 @@
 
 OmniMind is a local-first Android personal memory assistant. Memory storage, retrieval, and optional Qwen3-0.6B inference run on-device.
 
-## Current source snapshot
+## Import the 0.6.6 source
 
-The initial Android project source for **0.6.6** is stored in [source/OmniMind-0.6.6-source.tar.xz](source/OmniMind-0.6.6-source.tar.xz). Extract it to obtain the Gradle Android project in the `OmniMind/` directory.
+The repository has been initialized with project documentation and CI configuration. The Android project source still needs to be imported from the [OmniMind 0.6.6 source package](https://github.com/klowonlypro2009/OmniMind).
 
-This snapshot is an import of the existing 0.6.6 project. The repository is the canonical place for future source changes.
+1. Download the sanitized OmniMind 0.6.6 project ZIP supplied with the setup instructions.
+2. Extract it. It contains an `OmniMind/` folder.
+3. Open that folder and select its contents, including hidden files such as `.gitignore` and the `gradle/` folder.
+4. Upload those contents to the **repository root** (the same level as this README). Do not upload the enclosing `OmniMind/` folder itself.
+5. Do not upload `.cg/`, local.properties, signing keys, `release.properties`, personal databases, backups, or local model files.
+
+After the project files are in the repository root, GitHub Actions will run the JVM tests and build a debug APK.
 
 ## Build locally
 
-1. Extract `source/OmniMind-0.6.6-source.tar.xz`.
-2. Open the extracted `OmniMind/` directory in Android Studio or Code On The Go.
-3. Use JDK 17 and allow Gradle sync to finish.
-4. Build the debug APK with `./gradlew assembleDebug`.
+Use JDK 17, open the repository root as an Android project, allow Gradle sync to finish, then run:
 
-A GitHub Actions workflow runs JVM tests and assembles a debug APK on pushes and pull requests. The resulting debug APK is a CI artifact, not a production update package.
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The debug APK produced by CI is a test artifact, not a production update package.
 
 ## Local AI model
 
@@ -30,7 +37,7 @@ The optional Qwen3-0.6B LiteRT-LM model is downloaded separately by the app. It 
 
 ## Release and automatic updates
 
-The source repository and CI checks are initialized first. Production APK publishing and the in-app update client require a stable Android release-signing key. Never publish a signing key in this public repository. Configure signing credentials as GitHub Actions secrets before enabling signed release publishing.
+Production APK publishing and the in-app update client require a stable Android release-signing key. Never publish a signing key in this public repository. Configure signing credentials as GitHub Actions secrets before enabling signed release publishing. Android will still ask the user to approve installation through its package installer.
 
 ## Current version
 
