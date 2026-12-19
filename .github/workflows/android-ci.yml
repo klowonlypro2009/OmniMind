@@ -129,8 +129,8 @@ jobs:
         id: release
         working-directory: workspace/OmniMind
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/OmniMind-v${{ steps.version.outputs.version_name }}.apk"
           APK_NAME="OmniMind-v${{ steps.version.outputs.version_name }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/$APK_NAME"
           APK_SHA256="$(sha256sum "$GITHUB_WORKSPACE/$APK_NAME" | awk '{print $1}')"
           {
             echo "## OmniMind ${{ steps.version.outputs.version_name }}"
