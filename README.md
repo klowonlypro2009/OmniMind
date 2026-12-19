@@ -60,3 +60,7 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 - Do not commit local databases, backups, local model files, signing material, passwords, or API tokens.
 - The repository is public. Do not put private user data into issues, commits, or test fixtures.
 - OmniMind backup exports are not encrypted; keep them private.
+
+## In-app updates
+
+OmniMind checks GitHub Releases for a newer stable version when the app opens. You can also open the top-right tools menu and choose **Check for updates**. When an update is available, OmniMind downloads the signed APK, verifies its SHA-256 checksum, and asks Android to install it. Android may ask you to allow OmniMind to install apps; the final installation confirmation is handled by Android. Releases must be published (not saved as drafts) for the in-app checker to discover them.
