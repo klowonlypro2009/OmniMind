@@ -23,7 +23,7 @@
                      if (answer.isBlank()) throw IllegalStateException("The local model returned an empty answer.")
 @@ -278,24 +272,14 @@
          if (ready && activeModelPath == modelFile.absolutePath) return
- 
+
          closeResources()
 -        try {
 -            initializeBackend(modelFile, GPU_BACKEND)
@@ -37,7 +37,7 @@
 -        initializeBackend(modelFile, CPU_BACKEND)
 +        initializeCpuBackend(modelFile)
      }
- 
+
 -    private fun initializeBackend(modelFile: File, backendName: String) {
 -        val backend = if (backendName == GPU_BACKEND) Backend.GPU() else Backend.CPU()
 +    private fun initializeCpuBackend(modelFile: File) {
@@ -61,7 +61,7 @@
 +        Log.i(TAG, "model_load_ms=${SystemClock.elapsedRealtime() - loadStartedAt}, " +
 +            "model_bytes=${modelFile.length()}, backend=$CPU_BACKEND")
      }
- 
+
      private fun closeResources() {
 @@ -381,7 +365,6 @@
          private const val MAX_GENERAL_OUTPUT_TOKENS = 112
@@ -88,7 +88,7 @@
 +++ b/CHANGELOG.md
 @@ -1,5 +1,11 @@
  # Changelog
- 
+
 +## 0.6.9 — CPU-only inference stability fix
 +
 +- Disable the GPU backend and run local inference on LiteRT-LM CPU backend.
@@ -96,5 +96,22 @@
 +- Keep streaming answers, the short follow-up context, local-only inference, and existing memory/model storage unchanged.
 +
  ## 0.6.8 — Faster and more usable local AI
- 
+
  - Warm an already-installed local model in the background after the home screen appears, reducing first-question startup delay.
+--- a/README.md
++++ b/README.md
+@@ -1,11 +1,11 @@
+-# OmniMind 0.6.8
++# OmniMind 0.6.9
+
+ OmniMind is a local-first Android personal memory assistant. Memory storage and recall remain on-device. Optional Qwen3-0.6B inference runs locally after the model is imported.
+
+-## What's new in 0.6.8
++## What's new in 0.6.9
+
+ - Warms the installed local model in the background after the home screen appears.
+-- Tries LiteRT-LM GPU acceleration first and automatically falls back to CPU if GPU initialization or generation fails.
++- Uses LiteRT-LM CPU inference only. GPU inference is disabled because a native GPU-driver crash can terminate the process before Kotlin fallback code can run.
+ - Streams general answers while tokens are generated.
+ - Retains a short four-turn context for follow-up general questions.
+ - Logs model load time, first-token latency, total generation time, and active backend for performance diagnosis.
