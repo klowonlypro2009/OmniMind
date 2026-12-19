@@ -1,0 +1,100 @@
+--- a/app/src/main/java/com/omnimind/app/OnDeviceAiRuntime.kt
++++ b/app/src/main/java/com/omnimind/app/OnDeviceAiRuntime.kt
+@@ -120,16 +120,10 @@
+                 try {
+                     ensureLoaded(modelPath)
+                     val prompt = contextPacket.take(MAX_PROMPT_CHARS)
+-                    val answer = try {
+-                        generateGeneralStreaming(prompt, callback)
+-                    } catch (gpuError: Exception) {
+-                        if (activeBackend != GPU_BACKEND || gpuError is TimeoutException) throw gpuError
+-                        Log.w(TAG, "GPU generation failed; retrying this request on CPU", gpuError)
+-                        deliverStreamingProgress(callback, "")
+-                        closeResources()
+-                        loadCpuBackend(File(modelPath))
+-                        generateGeneralStreaming(prompt, callback)
+-                    }
++                    // Use CPU inference for this release. A native GPU driver crash (for
++                    // example SIGSEGV/SIGABRT) terminates the process and cannot be caught
++                    // by the Kotlin fallback below. CPU avoids entering that unverified path.
++                    val answer = generateGeneralStreaming(prompt, callback)
+                     Log.i(TAG, "request_total_ms=${SystemClock.elapsedRealtime() - requestStartedAt}, " +
+                         "prompt_chars=${prompt.length}, general_question=true, backend=$activeBackend")
+                     if (answer.isBlank()) throw IllegalStateException("The local model returned an empty answer.")
+@@ -278,24 +272,14 @@
+         if (ready && activeModelPath == modelFile.absolutePath) return
+ 
+         closeResources()
+-        try {
+-            initializeBackend(modelFile, GPU_BACKEND)
+-        } catch (gpuError: Exception) {
+-            Log.w(TAG, "GPU backend unavailable; falling back to CPU", gpuError)
+-            loadCpuBackend(modelFile)
+-        }
+-    }
+-
+-    private fun loadCpuBackend(modelFile: File) {
+-        initializeBackend(modelFile, CPU_BACKEND)
++        initializeCpuBackend(modelFile)
+     }
+ 
+-    private fun initializeBackend(modelFile: File, backendName: String) {
+-        val backend = if (backendName == GPU_BACKEND) Backend.GPU() else Backend.CPU()
++    private fun initializeCpuBackend(modelFile: File) {
+         val candidate = Engine(
+             EngineConfig(
+                 modelPath = modelFile.absolutePath,
+-                backend = backend,
++                backend = Backend.CPU(),
+                 cacheDir = appContext.cacheDir.absolutePath
+             )
+         )
+@@ -309,10 +293,10 @@
+         }
+         engine = candidate
+         activeModelPath = modelFile.absolutePath
+-        activeBackend = backendName
++        activeBackend = CPU_BACKEND
+         ready = true
+-        Log.i(TAG, "model_load_ms=${SystemClock.elapsedRealtime() - loadStartedAt}, " +
+-            "model_bytes=${modelFile.length()}, backend=$backendName")
++        Log.i(TAG, "model_load_ms=${SystemClock.elapsedRealtime() - loadStartedAt}, " +
++            "model_bytes=${modelFile.length()}, backend=$CPU_BACKEND")
+     }
+ 
+     private fun closeResources() {
+@@ -381,7 +365,6 @@
+         private const val MAX_GENERAL_OUTPUT_TOKENS = 112
+         private const val MAX_GENERAL_CONVERSATION_TURNS = 4
+         private const val STREAM_TIMEOUT_SECONDS = 180L
+-        private const val GPU_BACKEND = "GPU"
+         private const val CPU_BACKEND = "CPU"
+     }
+ }
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -49,8 +49,8 @@
+         applicationId = "com.omnimind.app"
+         minSdk = 30 
+         targetSdk = 36  
+-        versionCode = 14
+-        versionName = "0.6.8"
++        versionCode = 15
++        versionName = "0.6.9"
+         
+         vectorDrawables { 
+             useSupportLibrary = true
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## 0.6.9 — CPU-only inference stability fix
++
++- Disable the GPU backend and run local inference on LiteRT-LM CPU backend.
++- Avoid relying on Kotlin exception fallback for native GPU crashes, which can terminate the Android process before fallback code runs.
++- Keep streaming answers, the short follow-up context, local-only inference, and existing memory/model storage unchanged.
++
+ ## 0.6.8 — Faster and more usable local AI
+ 
+ - Warm an already-installed local model in the background after the home screen appears, reducing first-question startup delay.
