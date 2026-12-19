@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.9 — CPU-only inference stability fix
+
+- Disable the GPU backend and run local inference on the LiteRT-LM CPU backend.
+- Avoid relying on Kotlin exception fallback for native GPU crashes, which can terminate the Android process before fallback code runs.
+- Keep streaming answers, short follow-up context, on-device inference, and existing memory/model storage unchanged.
+
 ## 0.6.8 — Faster and more usable local AI
 
 - Warm an already-installed local model in the background after the home screen appears.
