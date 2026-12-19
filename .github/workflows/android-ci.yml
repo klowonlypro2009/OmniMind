@@ -132,6 +132,25 @@ jobs:
         working-directory: workspace/OmniMind
         run: ./gradlew assembleRelease --stacktrace
 
+      - name: Verify APK signing certificate matches installed app
+        working-directory: workspace/OmniMind
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --print-certs "$APK" | tee signing-certificate.txt
+          ACTUAL="$(sed -n 's/.*SHA-256 digest: //p' signing-certificate.txt | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED="ED53 8BB8 1A05 A3F0 6366 183D 48F6 4B1D 4901 CBCC BCF1 2C67 0756 3826 998D 75CC"
+          EXPECTED="$(printf '%s' "$EXPECTED" | tr -d '[:space:]')"
+          test -n "$ACTUAL"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "APK signing certificate does not match the installed app."
+            echo "Expected: $EXPECTED"
+            echo "Actual:   $ACTUAL"
+            exit 1
+          fi
+          echo "APK certificate matches the existing OmniMind signing certificate."
+
       - name: Prepare APK and release checksum
         id: release
         working-directory: workspace/OmniMind
