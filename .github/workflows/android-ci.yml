@@ -9,6 +9,8 @@ on:
       - ".github/workflows/android-ci.yml"
       - "patches/**"
       - "scripts/**"
+      - "README.md"
+      - "CHANGELOG.md"
       - "patches/**"
       - "scripts/**"
   pull_request:
