@@ -4,20 +4,25 @@ OmniMind is a local-first Android personal memory assistant. Memory storage and 
 
 ## Current source
 
-The current Android project source is **OmniMind 0.6.8**. Upload `OmniMind-0.6.8-source.zip` to the repository root. The ZIP contains the Gradle project under `OmniMind/`.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.9 release applies the pinned CPU-only inference patch in `patches/0.6.9/` and emits a complete `OmniMind-v0.6.9-source.zip` alongside the signed APK on the GitHub Release.
 
 ## Build locally
 
-1. Extract the source ZIP and open the `OmniMind/` folder in Android Studio or Code On The Go.
-2. Use JDK 17 and allow Gradle sync to complete.
-3. Run `./gradlew testDebugUnitTest assembleDebug`.
+1. Extract `OmniMind-0.6.8-source.zip`.
+2. Run `bash scripts/prepare-0.6.9.sh <path-to-extracted-OmniMind>` from a clone of this repository. This applies the reviewed patch and increments the app version to 0.6.9.
+3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
+4. Run `./gradlew testDebugUnitTest assembleDebug`.
 
 The debug APK is a test artifact, not a production update package.
 
-## Local AI improvements in 0.6.8
+## Local AI stability fix in 0.6.9
+
+- Uses LiteRT-LM CPU inference only. The GPU backend is disabled because a native GPU-driver crash can terminate the Android process before Kotlin fallback code can run.
+- Keeps streaming answers, a short four-turn follow-up context, on-device inference, and the existing model/memory storage.
+
+## Local AI improvements retained from 0.6.8
 
 - Warms an installed model in the background after the home screen appears.
-- Tries GPU inference first and falls back to CPU when needed.
 - Streams general answers as they are generated.
 - Keeps a short four-turn context for follow-up questions.
 - Records load time, first-token latency, generation time, and active backend in local diagnostic logs.
