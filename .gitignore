@@ -1,0 +1,39 @@
+# Android / Gradle outputs
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+
+# IDE / workspace state
+.idea/
+*.iml
+.navigation/
+.cxx/
+.externalNativeBuild/
+.cg/
+
+# Signing material and credentials — never commit
+release.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Private user data and local models
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.litertlm
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
