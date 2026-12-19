@@ -6,6 +6,11 @@ on:
     tags: ["v*"]
     paths:
       - "OmniMind-0.6.8-source.zip"
+      - ".github/workflows/android-ci.yml"
+      - "patches/**"
+      - "scripts/**"
+      - "patches/**"
+      - "scripts/**"
   pull_request:
     branches: [main]
     paths:
@@ -16,7 +21,7 @@ on:
       version_tag:
         description: "Release tag to build (must match the source version)"
         required: true
-        default: "v0.6.8"
+        default: "v0.6.9"
         type: string
 
 permissions:
@@ -50,6 +55,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
+          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.9.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
@@ -95,6 +101,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
+          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.9.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
           cd workspace/OmniMind
           VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
           VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)"
@@ -158,15 +165,22 @@ jobs:
           APK_NAME="OmniMind-v${{ steps.version.outputs.version_name }}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/$APK_NAME"
           APK_SHA256="$(sha256sum "$GITHUB_WORKSPACE/$APK_NAME" | awk '{print $1}')"
+          SOURCE_NAME="OmniMind-v${{ steps.version.outputs.version_name }}-source.zip"
+          (cd "$GITHUB_WORKSPACE/workspace" && zip -qr "$GITHUB_WORKSPACE/$SOURCE_NAME" OmniMind \
+            -x "OmniMind/.gradle/*" "OmniMind/.kotlin/*" "OmniMind/app/build/*" \
+               "OmniMind/build/*" "OmniMind/release.keystore" "OmniMind/release.properties")
           {
             echo "## OmniMind ${{ steps.version.outputs.version_name }}"
             echo
             echo "Version-Code: ${{ steps.version.outputs.version_code }}"
             echo "SHA-256: $APK_SHA256"
+            echo "Source-ZIP: $SOURCE_NAME"
             echo
             echo "This APK was built by GitHub Actions and signed with the configured OmniMind signing key."
+            echo "The source ZIP contains the exact patched project used for this build."
           } > "$GITHUB_WORKSPACE/release-notes.md"
           echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "source_name=$SOURCE_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -175,6 +189,8 @@ jobs:
           target_commitish: main
           name: OmniMind ${{ steps.version.outputs.version_name }}
           body_path: release-notes.md
-          files: ${{ steps.release.outputs.apk_name }}
+          files: |
+            ${{ steps.release.outputs.apk_name }}
+            ${{ steps.release.outputs.source_name }}
           draft: true
           prerelease: false
