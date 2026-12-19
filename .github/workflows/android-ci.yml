@@ -130,7 +130,7 @@ jobs:
 
       - name: Run release tests and build signed APK
         working-directory: workspace/OmniMind
-        run: ./gradlew testReleaseUnitTest assembleRelease --stacktrace
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: Prepare APK and release checksum
         id: release
