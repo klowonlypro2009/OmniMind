@@ -4,9 +4,9 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.14 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.14.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.15 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.15.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
-## Personal memory and response improvements in 0.6.14
+## Personal memory and response improvements in 0.6.15
 
 - The memory list no longer runs a new database search on every keystroke. Typing a question leaves the list visible; tap **Search** to filter the list, or **Ask OmniMind** to request an AI answer.
 - Builds a derived personal-memory map from saved entries: stable profile facts, goals and priorities, important events, learning and development, and related memories.
@@ -18,7 +18,7 @@ The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. T
 The personal-memory map is derived from your existing saved entries. It does not create unsupported personal facts, upload memories, or duplicate data into a new profile database. The SQLite schema and database version remain unchanged; all existing memories, manual connections, model files, application ID, and signing key are preserved.
 
 
-## Automatic memory capture in 0.6.14
+## Automatic memory capture in 0.6.15
 
 - Detects a narrow set of durable first-person statements: explicit preferences, interests, learning focus, goals, and project work.
 - Runs locally with deterministic rules; it does not ask a cloud model to infer personal facts.
@@ -26,6 +26,14 @@ The personal-memory map is derived from your existing saved entries. It does not
 - Reuses matching entries and updates an existing entry when a longer restatement clearly contains it, rather than creating another copy.
 - Keeps the existing SQLite schema at version 3. Existing memories, connections, backups, model files, application ID, and signing key remain unchanged.
 - Automatic capture is connected to the current Ask input. Persistent multi-turn chat and full conversation history are not part of this first capture release yet.
+
+## Changes in 0.6.15
+
+- Rebuilds broad profile answers from explicit, durable first-person memories only. Arbitrary notes, short titles, one-off activities, and save timestamps are not treated as stable facts.
+- Prevents the local model from speaking as if it were the user. A deterministic, correctly voiced summary is used if the model reverses the speaker.
+- Moves the memory browser to a dedicated **Memories** page; Home stays focused on capturing thoughts and asking questions.
+- Uses Android's package-install result flow so OmniMind can return to the foreground and reopen after the user approves an update in Android's installer.
+- Preserves the existing database schema, saved memories, app ID, model files, and signing key.
 
 ## Earlier local AI stability and speed improvements
 
@@ -39,7 +47,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.14.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.15.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
@@ -54,7 +62,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.14`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.15`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
