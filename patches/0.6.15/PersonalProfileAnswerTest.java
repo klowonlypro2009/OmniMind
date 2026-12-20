@@ -53,7 +53,8 @@ public class PersonalProfileAnswerTest {
                 "I prefer step-by-step explanations when learning new topics.", "Personal", 10);
         String answer = PersonalMemoryEngine.buildProfileFallback(Collections.singletonList(preference));
         assertTrue(answer.contains("your saved memories"));
-        assertTrue(answer.contains("I prefer step-by-step explanations"));
+        assertTrue(answer.contains("You prefer step-by-step explanations"));
+        assertFalse(answer.contains("I prefer step-by-step explanations"));
         assertTrue(PersonalMemoryEngine.hasProfileVoiceLeak("I know I rest at 12:30 PM."));
         assertTrue(PersonalMemoryEngine.hasProfileVoiceLeak("I am learning this today."));
         assertFalse(PersonalMemoryEngine.hasProfileVoiceLeak("You prefer step-by-step explanations."));
