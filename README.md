@@ -4,30 +4,34 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.12 build replays the reviewed 0.6.11 changes and then applies the conversational-memory response fix through `scripts/prepare-0.6.12.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.13 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.13.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
-## Personal-memory and AI improvements in 0.6.12
+## Personal memory and response improvements in 0.6.13
 
-- Routes matched personal-memory questions, including “my last memory”, through the local AI model instead of returning a prebuilt retrieval template whenever a model is installed.
-- Streams memory-grounded answers while the model generates them, so the response appears progressively.
-- Uses a fresh isolated conversation for each memory answer. Personal memory evidence is not mixed into the rolling general Q&A conversation.
-- Strengthens response instructions so OmniMind interprets the question and answers in natural language while remaining grounded in retrieved evidence.
-- Retains the 0.6.11 device-aware CPU threading, improved word-form matching, and expanded memory retrieval.
+- The memory list no longer runs a new database search on every keystroke. Typing a question leaves the list visible; tap **Search** to filter the list, or **Ask OmniMind** to request an AI answer.
+- Builds a derived personal-memory map from saved entries: stable profile facts, goals and priorities, important events, learning and development, and related memories.
+- Uses explicit user-created memory connections plus on-device similarity suggestions to surface related entries during AI recall.
+- Routes broad profile questions such as “What do you know about me?” to personal-memory recall.
+- Gives the model clearer conversational instructions: answer the actual question, synthesize evidence, explain complex ideas in readable steps, and distinguish saved facts from cautious interpretations.
+- Expands the bounded local prompt to fit the selected memory map while keeping the response token limit moderate.
 
-These changes do not alter the SQLite schema or database version, application ID, model files, or signing key. Existing saved memories are preserved.
+The personal-memory map is derived from your existing saved entries. It does not create unsupported personal facts, upload memories, or duplicate data into a new profile database. The SQLite schema and database version remain unchanged; all existing memories, manual connections, model files, application ID, and signing key are preserved.
 
-## Local AI stability fixes
+## Earlier local AI stability and speed improvements
 
-- Keeps LiteRT-LM JNI classes and callback members from R8 renaming/removal in minified release builds.
-- Retains CPU-only inference to avoid relying on Kotlin exception fallback for native GPU crashes.
-- Keeps streaming general answers, short follow-up context, on-device inference, and diagnostic timing logs.
+- LiteRT-LM JNI classes are kept from R8 renaming/removal in minified release builds.
+- Local inference remains CPU-only to avoid native GPU-driver crashes.
+- CPU worker threads are bounded for mobile devices.
+- Memory-grounded answers stream as the model generates them in a fresh conversation, isolated from general Q&A.
+- General Q&A retains its own short follow-up conversation.
+- The app records model-load, first-token, and generation timing in local diagnostics.
 
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.12.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.13.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
-4. Run `./gradlew testDebugUnitTest assembleDebug`.
+4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
 ## Automatic updates
 
@@ -40,7 +44,7 @@ These changes do not alter the SQLite schema or database version, application ID
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.12`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.13`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
@@ -49,7 +53,8 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 
 ## Privacy and security
 
-- Personal memories stay in the app's private SQLite database.
+- Personal memories and explicit memory connections remain on-device in the private SQLite database.
+- The personal-memory map is calculated locally from existing entries; it does not store a second copy of inferred facts.
 - Do not commit local databases, backups, model files, signing material, passwords, or API tokens.
 - The repository is public; do not put private user data into issues, commits, or test fixtures.
 - OmniMind backup exports are not encrypted; keep them private.
