@@ -113,7 +113,7 @@ The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two ele
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.25 build chains the 0.6.24 Home/folder-card preparation and applies the personal knowledge workspace update through `scripts/prepare-0.6.25.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.26 build chains the 0.6.25 personal knowledge workspace preparation and applies the calm Home update through `scripts/prepare-0.6.26.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -156,7 +156,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.25.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.27.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
