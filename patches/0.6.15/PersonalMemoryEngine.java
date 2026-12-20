@@ -211,10 +211,36 @@ public final class PersonalMemoryEngine {
         StringBuilder out = new StringBuilder("From your saved memories, I can confidently say:\n");
         int added = 0;
         for (MemoryDatabase.Memory memory : facts) {
-            out.append("• ").append(trim(safe(memory.content), 180)).append("\n");
+            out.append("• ").append(toSecondPerson(memory.content)).append("\n");
             if (++added >= 6) break;
         }
         return out.toString().trim();
+    }
+
+    private static String toSecondPerson(String source) {
+        String value = safe(source);
+        String lower = value.toLowerCase(Locale.ROOT);
+        String[][] replacements = {
+                {"i am ", "you are "}, {"i'm ", "you are "},
+                {"i have ", "you have "}, {"i prefer ", "you prefer "},
+                {"i like ", "you like "}, {"i enjoy ", "you enjoy "},
+                {"i dislike ", "you dislike "}, {"i want to ", "you want to "},
+                {"i want ", "you want "}, {"i plan to ", "you plan to "},
+                {"i plan ", "you plan "}, {"i study ", "you study "},
+                {"i am studying ", "you are studying "}, {"i'm studying ", "you are studying "},
+                {"i am learning ", "you are learning "}, {"i'm learning ", "you are learning "},
+                {"i practice ", "you practice "}, {"i practise ", "you practise "},
+                {"my goal ", "your goal "}, {"my priority ", "your priority "},
+                {"my preference ", "your preference "}, {"my project ", "your project "},
+                {"my favorite ", "your favorite "}, {"my favourite ", "your favourite "}
+        };
+        for (String[] pair : replacements) {
+            if (lower.startsWith(pair[0])) {
+                return pair[1] + value.substring(pair[0].length());
+            }
+        }
+        if (lower.startsWith("my ")) return "Your " + value.substring(3);
+        return "Your saved note says: " + value;
     }
 
     /** Detects the common first-person reversal where the model speaks as the user. */
