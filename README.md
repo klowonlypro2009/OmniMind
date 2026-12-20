@@ -4,21 +4,22 @@ OmniMind is a local-first Android personal memory assistant. Memory storage and 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.9 release applies the pinned CPU-only inference patch in `patches/0.6.9/` and emits a complete `OmniMind-v0.6.9-source.zip` alongside the signed APK on the GitHub Release.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.10 release applies the CPU-only inference patch and LiteRT-LM JNI/R8 keep rule through `scripts/prepare-0.6.10.sh`, then emits the exact prepared source ZIP alongside the signed APK.
 
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. Run `bash scripts/prepare-0.6.9.sh <path-to-extracted-OmniMind>` from a clone of this repository. This applies the reviewed patch and increments the app version to 0.6.9.
+2. Run `bash scripts/prepare-0.6.10.sh <path-to-extracted-OmniMind>` from a clone of this repository. This applies the reviewed CPU-only patch, adds the JNI keep rule, and increments the app version to 0.6.10.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug`.
 
 The debug APK is a test artifact, not a production update package.
 
-## Local AI stability fix in 0.6.9
+## Local AI stability fix in 0.6.10
 
-- Uses LiteRT-LM CPU inference only. The GPU backend is disabled because a native GPU-driver crash can terminate the Android process before Kotlin fallback code can run.
-- Keeps streaming answers, a short four-turn follow-up context, on-device inference, and the existing model/memory storage.
+- Adds Google's LiteRT-LM JNI keep rule to the app's R8 configuration. This prevents native callback classes and methods from being removed or renamed in minified release builds.
+- Retains CPU-only inference from 0.6.9.
+- Keeps streaming answers, short follow-up context, on-device inference, and existing model/memory storage.
 
 ## Local AI improvements retained from 0.6.8
 
@@ -37,8 +38,8 @@ The debug APK is a test artifact, not a production update package.
 
 ## CI and production releases
 
-- Pushes to `main` that change `OmniMind-0.6.8-source.zip` run unit tests and assemble a debug APK.
-- Pushing a matching version tag such as `v0.6.8` runs the signed release job and publishes a GitHub Release.
+- Pushes to `main` run unit tests and assemble a debug APK.
+- The signed release job runs on a matching version tag (such as `v0.6.10`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private and maintain a secure offline backup. Never commit it to this public repository.
@@ -50,7 +51,7 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 1. Update `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. Update `CHANGELOG.md`.
 3. Run tests and review the GitHub Actions debug build.
-4. Push a tag matching the Gradle version (for example, `v0.6.8`).
+4. Push a tag matching the Gradle version (for example, `v0.6.10`).
 5. GitHub Actions signs and publishes the APK.
 6. Installed OmniMind clients discover the update on their next startup or manual update check.
 
