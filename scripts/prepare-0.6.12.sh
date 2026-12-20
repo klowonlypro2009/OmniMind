@@ -166,7 +166,7 @@ memory_stream = r"""    /**
                     }
                 },
                 extraContext = mapOf("enable_thinking" to false),
-                maxOutputToken = MAX_MEMORY_OUTPUT_TOKENS
+                maxOutputToken = MAX_OUTPUT_TOKENS
             )
 
             if (!latch.await(STREAM_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
@@ -198,20 +198,7 @@ const runtimeText = runtime.read_text(encoding="utf-8");
 if (runtimeText.count(marker) != 1) throw new Error("Memory streaming insertion point is not unique");
 runtime.write_text(runtimeText.replace(marker, memory_stream + marker, 1), encoding="utf-8");
 
-replace_once(runtime,
-'            "Answer directly in one to three short sentences."',
-"""            "Respond conversationally in your own words, like a helpful personal assistant. " +
-            "Interpret the question and synthesize relevant evidence instead of repeating a fixed retrieval template. " +
-            "Do not invent personal facts. Keep the answer concise and grounded in the supplied memories." """);
-replace_once(runtime,
-"""        private const val MAX_OUTPUT_TOKENS = 96""",
-"""        private const val MAX_OUTPUT_TOKENS = 96
-        private const val MAX_MEMORY_OUTPUT_TOKENS = 128""");
 
-intel = root / "app/src/main/java/com/omnimind/app/IntelligenceEngine.java"
-replace_once(intel,
-r'.append("Rules: Answer directly in 1-3 short sentences. Use simple language.\n")',
-r'.append("Rules: Answer naturally in your own words, directly addressing the user. Do not repeat a fixed retrieval template or simply echo the memory fields. Use simple language.\n")')
 PY
 
 GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
