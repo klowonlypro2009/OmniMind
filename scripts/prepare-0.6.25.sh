@@ -4,14 +4,19 @@ set -euo pipefail
 PROJECT_DIR="${1:?Usage: prepare-0.6.25.sh <extracted-project-dir>}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-PATCH_B64="$REPO_DIR/patches/0.6.25/personal-knowledge-workspace.patch.gz.b64"
+PATCH_DIR="$REPO_DIR/patches/0.6.25"
+TEMP_B64="$(mktemp)"
 TEMP_PATCH="$(mktemp)"
-trap 'rm -f "$TEMP_PATCH"' EXIT
+trap 'rm -f "$TEMP_B64" "$TEMP_PATCH"' EXIT
 
-[[ -s "$PATCH_B64" ]] || { echo "Missing personal knowledge workspace patch: $PATCH_B64" >&2; exit 1; }
+shopt -s nullglob
+PARTS=("$PATCH_DIR"/workspace-*.b64)
+[[ "${#PARTS[@]}" -eq 11 ]] || { echo "Expected 11 workspace patch parts, found ${#PARTS[@]}" >&2; exit 1; }
+for PART in "${PARTS[@]}"; do cat "$PART" >> "$TEMP_B64"; done
+[[ "$(wc -c < "$TEMP_B64" | tr -d '[:space:]')" -eq 28192 ]] || { echo "Workspace patch archive length mismatch" >&2; exit 1; }
 
 bash "$REPO_DIR/scripts/prepare-0.6.24.sh" "$PROJECT_DIR"
-base64 --decode "$PATCH_B64" | gzip --decompress > "$TEMP_PATCH"
+base64 --decode "$TEMP_B64" | gzip --decompress > "$TEMP_PATCH"
 (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
 
 GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
