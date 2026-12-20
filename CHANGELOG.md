@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.12 — Conversational memory answers
+
+- Route recent-memory questions through the on-device AI instead of returning the deterministic retrieval template whenever a model is installed.
+- Stream memory-grounded answers as tokens arrive and keep each memory answer in a fresh conversation isolated from general Q&A.
+- Ask the model to interpret the user's question and synthesize evidence in natural language, without echoing a fixed template.
+- Preserve the existing SQLite schema/database version and every saved memory.
+
 ## 0.6.11 — Better personal recall and CPU tuning
 
 - Use a device-aware LiteRT-LM CPU worker-thread setting, capped at four threads; GPU inference remains disabled.
