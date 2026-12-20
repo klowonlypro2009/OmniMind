@@ -39,7 +39,7 @@ replace_once(database,
     public long saveAutomaticMemory(AutoMemoryCaptureEngine.Candidate candidate) {
         if (candidate == null || candidate.content == null || candidate.content.trim().isEmpty()) return -1L;
         String incoming = AutoMemoryCaptureEngine.normalizeForComparison(candidate.content);
-        List<Memory> existing = getMemories("", candidate.category);
+        List<Memory> existing = getMemories("", "All");
         for (Memory memory : existing) {
             String saved = AutoMemoryCaptureEngine.normalizeForComparison(memory.content);
             if (saved.isEmpty()) continue;
