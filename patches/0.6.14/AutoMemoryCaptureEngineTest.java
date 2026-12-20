@@ -37,7 +37,7 @@ public class AutoMemoryCaptureEngineTest {
         AutoMemoryCaptureEngine.Candidate candidate =
                 AutoMemoryCaptureEngine.extract("My goal is to improve my mental math and problem solving skills.");
         assertNotNull(candidate);
-        assertEquals("Personal", candidate.category);
+        assertEquals("Learning", candidate.category);
     }
 
     @Test
