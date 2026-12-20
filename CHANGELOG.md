@@ -1,12 +1,14 @@
 # Changelog
 
-## 0.6.15 — Profile answer, Memories page, and update flow
+## 0.6.15 — Profile answer, Memories page, and in-app update flow
 
-- Build broad personal-profile answers only from explicit, durable first-person memories; omit weak matches, one-off activities, generic note titles, and raw save timestamps.
-- Add a perspective guard and a deterministic fallback when the local model speaks as if it were the user.
-- Move browsing and organizing memories to a dedicated Memories page, keeping Home focused on capture and questions.
-- Return from Android's package installer and reopen OmniMind after a successful user-approved update.
-- Preserve SQLite database version 3, the existing data, application ID, and signing certificate.
+- Build broad personal-profile answers from explicit, durable first-person memories only; filter weak notes, junk titles, one-off activities, and save timestamps.
+- Detect first-person perspective leakage and use a deterministic second-person summary when the local model speaks as if it were the user.
+- Move memory browsing and filters to a dedicated **Memories** page, keeping Home focused on thought capture and asking questions.
+- Stream the checksum-verified APK into an Android PackageInstaller session. Handle its user-confirmation and completion callbacks so OmniMind can return to the app after a successful install.
+- Clear pending download state when an install session is submitted, preventing a second installation session from being started on resume.
+- Android still requires user confirmation for ordinary app updates; OmniMind does not attempt silent installation.
+- Preserve SQLite database version 3, existing memories and connections, application ID, model files, and the current signing certificate.
 
 ## 0.6.14 — Conservative automatic memory capture
 
