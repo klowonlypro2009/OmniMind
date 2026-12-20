@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.18 — Neon Forest folder-themed interface
+
+- Replace the previous blue-charcoal/mint palette with a deep-forest base, electric-lime primary accent, softer green highlights, and consistent outlined surfaces.
+- Rework Home with a clearer brand header, capture hero, local-AI indicator, and memory-vault entry point.
+- Replace category chips with a responsive two-column shelf of custom folder tiles generated from the database's existing memory categories; tapping a folder filters the current list.
+- Refresh the bottom navigation, memory cards, input outlines, and Settings heading to match the shared visual system.
+- Keep the application ID and signing identity unchanged. Preserve SQLite database version 3, memories, connections, model files, backups, and update/install code.
+
 ## 0.6.17 — Eligible no-user-action self-update
 
 - Declare Android's normal UPDATE_PACKAGES_WITHOUT_USER_ACTION permission.
