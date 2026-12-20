@@ -59,10 +59,21 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
-          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.12.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
+          if ! bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.12.sh" "$GITHUB_WORKSPACE/workspace/OmniMind" > "$GITHUB_WORKSPACE/prepare-source.log" 2>&1; then
+            cat "$GITHUB_WORKSPACE/prepare-source.log"
+            exit 1
+          fi
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
+      - name: Upload source preparation diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniMind-source-preparation-${{ github.sha }}
+          path: prepare-source.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Run unit tests and build debug plus minified release APKs
         working-directory: workspace/OmniMind
         run: ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace
