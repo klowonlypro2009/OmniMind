@@ -210,6 +210,11 @@ replace_once(main,
         install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(install);''',
 '''        final Uri apkUri = pendingInstallUri;
+        final String expectedSha256 = pendingInstallSha256;
+        pendingInstallUri = null;
+        pendingInstallSha256 = null;
+        getSharedPreferences("omnimind_updates", MODE_PRIVATE).edit()
+                .remove("pending_install_uri").remove("pending_install_sha256").commit();
         Toast.makeText(this, "Preparing the verified update for Android…", Toast.LENGTH_SHORT).show();
         try {
             updateExecutor.execute(() -> {
@@ -236,30 +241,37 @@ replace_once(main,
                         statusIntent.setAction(ACTION_UPDATE_INSTALL_STATUS);
                         statusIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
                                 Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        int pendingFlags = android.app.PendingIntent.FLAG_UPDATE_CURRENT;
+                        if (Build.VERSION.SDK_INT >= 31) {
+                            pendingFlags |= android.app.PendingIntent.FLAG_MUTABLE;
+                        }
                         android.app.PendingIntent statusPendingIntent =
                                 android.app.PendingIntent.getActivity(
-                                        getApplicationContext(), sessionId, statusIntent,
-                                        android.app.PendingIntent.FLAG_UPDATE_CURRENT |
-                                                android.app.PendingIntent.FLAG_MUTABLE);
+                                        getApplicationContext(), sessionId, statusIntent, pendingFlags);
                         session.commit(statusPendingIntent.getIntentSender());
                     }
-
-                    getSharedPreferences("omnimind_updates", MODE_PRIVATE).edit()
-                            .remove("pending_install_uri").remove("pending_install_sha256").commit();
-                    runOnUiThread(() -> {
-                        pendingInstallUri = null;
-                        pendingInstallSha256 = null;
-                    });
                 } catch (Exception error) {
                     if (sessionId >= 0) {
                         try { installer.abandonSession(sessionId); } catch (Exception ignored) { }
                     }
-                    runOnUiThread(() -> Toast.makeText(this,
-                            "Android could not start the update: " + safeError(error),
-                            Toast.LENGTH_LONG).show());
+                    runOnUiThread(() -> {
+                        pendingInstallUri = apkUri;
+                        pendingInstallSha256 = expectedSha256;
+                        getSharedPreferences("omnimind_updates", MODE_PRIVATE).edit()
+                                .putString("pending_install_uri", apkUri.toString())
+                                .putString("pending_install_sha256", expectedSha256).apply();
+                        Toast.makeText(this,
+                                "Android could not start the update: " + safeError(error),
+                                Toast.LENGTH_LONG).show();
+                    });
                 }
             });
         } catch (RuntimeException rejected) {
+            pendingInstallUri = apkUri;
+            pendingInstallSha256 = expectedSha256;
+            getSharedPreferences("omnimind_updates", MODE_PRIVATE).edit()
+                    .putString("pending_install_uri", apkUri.toString())
+                    .putString("pending_install_sha256", expectedSha256).apply();
             Toast.makeText(this, "The update installer is busy. Please try again.",
                     Toast.LENGTH_LONG).show();
         }''')
