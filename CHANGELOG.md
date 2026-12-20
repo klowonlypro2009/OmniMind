@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.19 — Folder-first product redesign
+
+- Rebuild Home around a compact brand header, one focused Ask OmniMind surface, two clear actions, and a short recent-memory list.
+- Replace the folder-filter shelf with a real Library browser. Each category opens a dedicated contents view, and Back returns to the folder grid.
+- Add a perspective flap animation to the folder tile and matching open/close transitions when entering or leaving a folder.
+- Add icon navigation and a dedicated folder-search action; simplify memory cards and remove decorative micro-labels.
+- Reorganize Settings into compact Storage, On-device AI, Updates, and About sections.
+- Preserve the Neon Forest palette, package ID, signing identity, SQLite database version 3, existing memories and connections, model files, backups, and update logic.
+
 ## 0.6.18 — Neon Forest folder-themed interface
 
 - Replace the previous blue-charcoal/mint palette with a deep-forest base, electric-lime primary accent, softer green highlights, and consistent outlined surfaces.
