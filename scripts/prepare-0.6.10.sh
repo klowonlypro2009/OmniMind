@@ -49,7 +49,7 @@ fi
 # package ID, local databases, model files, or signing configuration.
 sed -i 's/versionCode = 15/versionCode = 16/' "$GRADLE_FILE"
 sed -i 's/versionName = "0.6.9"/versionName = "0.6.10"/' "$GRADLE_FILE"
-sed -i '1s/OmniMind 0.6.9/OmniMind 0.6.10/; s/What's new in 0.6.9/What's new in 0.6.10/' "$README_FILE"
+sed -i "1s/OmniMind 0.6.9/OmniMind 0.6.10/; s/What.s new in 0.6.9/What's new in 0.6.10/" "$README_FILE"
 
 CHANGELOG_TMP="$CHANGELOG_FILE.tmp"
 {
