@@ -65,6 +65,8 @@ public class PersonalMemoryEngineTest {
     public void emptyMemoryStoreDoesNotChangeBasePrompt() {
         assertFalse(PersonalMemoryEngine.isProfileQuestion("How does gravity work?"));
         assertTrue(PersonalMemoryEngine.isProfileQuestion("Tell me about myself"));
+        assertTrue(IntelligenceEngine.isMemoryQuestion("What do you know about me?"));
+        assertTrue(IntelligenceEngine.isMemoryQuestion("What am I working on?"));
         assertTrue(PersonalMemoryEngine.enrich("BASE", "What do you know about me?",
                 Collections.emptyList(), Collections.emptyList(), Collections.emptyList()).equals("BASE"));
     }
