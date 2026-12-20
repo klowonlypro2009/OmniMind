@@ -58,7 +58,9 @@ public final class PersonalMemoryEngine {
                                 List<MemoryDatabase.Memory> connected) {
         String base = basePacket == null ? "" : basePacket.trim();
         List<MemoryDatabase.Memory> all = allMemories == null ? Collections.emptyList() : allMemories;
-        if (all.isEmpty()) return base;
+        if (all.isEmpty()) {
+            return isProfileQuestion(question) ? buildProfileContext(all) : base;
+        }
 
         boolean profileIntent = isProfileQuestion(question);
         if (profileIntent) return buildProfileContext(all);
