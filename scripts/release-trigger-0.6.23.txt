@@ -1,0 +1,1 @@
+Release trigger for OmniMind v0.6.23. The Android CI workflow builds, verifies the existing signing certificate, and publishes the APK and source archive.
