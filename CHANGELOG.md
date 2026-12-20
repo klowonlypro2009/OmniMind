@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.11 — Better personal recall and CPU tuning
+
+- Use a device-aware LiteRT-LM CPU worker-thread setting, capped at four threads; GPU inference remains disabled.
+- Improve saved-memory matching for common plural and verb forms.
+- Recognize broad profile questions such as “What do you know about me?” and use a clearly labeled, recency-ranked sample.
+- Expand topical AI evidence from four to six matched memories while keeping the prompt bounded.
+- Keep all saved data in the existing SQLite database; no schema or database-version change.
+
 ## 0.6.10 — LiteRT-LM JNI/R8 compatibility fix
 
 - Keep LiteRT-LM JNI classes and members from R8 renaming or removal, preventing the native callback lookup failure that caused SIGABRT during generation.
@@ -15,7 +23,6 @@
 ## 0.6.8 — Faster and more usable local AI
 
 - Warm an already-installed local model in the background after the home screen appears.
-- Try the LiteRT-LM GPU backend first and fall back to CPU if GPU initialization or generation fails.
 - Stream general answers into the result panel while tokens are generated.
 - Keep a short four-turn general conversation so follow-up questions can refer to recent context.
 - Log model-load time, first-token latency, generation duration, and active backend for performance diagnosis.
