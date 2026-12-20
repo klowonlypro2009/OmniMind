@@ -404,7 +404,7 @@ checks = [
     ("dedicated memories page", "memoriesScroll = new ScrollView(this);" in current),
     ("bottom navigation", "showMemoriesPage()" in current),
     ("profile evidence fallback", "buildProfileFallback(memories)" in current),
-    ("installer result flow", "Intent.ACTION_INSTALL_PACKAGE" in current),
+    ("PackageInstaller flow", "getPackageInstaller()" in current and "session.commit(" in current and "FLAG_MUTABLE" in current),
     ("version code", 'versionCode = 21' in value),
     ("version name", 'versionName = "0.6.15"' in value),
 ]
