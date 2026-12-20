@@ -123,6 +123,17 @@ replace_once(main,
         showMemoriesPage();''')
 
 replace_once(main,
+'''                final IntelligenceEngine.Result result;
+                final String enrichedContextPacket;
+                try {
+                    List<MemoryDatabase.Memory> memories = database.getMemories("", "All");''',
+'''                final IntelligenceEngine.Result result;
+                final String enrichedContextPacket;
+                final List<MemoryDatabase.Memory> memories;
+                try {
+                    memories = database.getMemories("", "All");''')
+
+replace_once(main,
 '''                                    if (success) {
                                         StringBuilder response = new StringBuilder(cleanAssistantText(message));
                                         response.append("\\n\\nBased on these saved memories:");
