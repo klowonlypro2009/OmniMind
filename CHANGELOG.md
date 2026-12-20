@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.15 — Profile answer, Memories page, and update flow
+
+- Build broad personal-profile answers only from explicit, durable first-person memories; omit weak matches, one-off activities, generic note titles, and raw save timestamps.
+- Add a perspective guard and a deterministic fallback when the local model speaks as if it were the user.
+- Move browsing and organizing memories to a dedicated Memories page, keeping Home focused on capture and questions.
+- Return from Android's package installer and reopen OmniMind after a successful user-approved update.
+- Preserve SQLite database version 3, the existing data, application ID, and signing certificate.
+
 ## 0.6.14 — Conservative automatic memory capture
 
 - Automatically saves a narrow set of durable first-person statements: preferences, interests, learning focus, goals, and project work.
