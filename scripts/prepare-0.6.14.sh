@@ -47,7 +47,7 @@ replace_once(database,
                 return memory.id;
             }
             if (incoming.contains(saved) && incoming.length() > saved.length() + 12) {
-                save(memory.id, candidate.title, candidate.content, candidate.category,
+                save(memory.id, memory.title, candidate.content, memory.category,
                         memory.tags == null || memory.tags.trim().isEmpty()
                                 ? candidate.tags : memory.tags,
                         memory.pinned);
