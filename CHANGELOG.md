@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.21 — Reversible folder navigation
+
+- Add an approximately 300 ms horizontal folder transition: the Library shifts slightly left and fades while the selected folder enters from the right.
+- Add a subtle selected-category title hand-off into the folder header.
+- Hide the Library overview search while folder contents are visible.
+- Prevent duplicate taps during transitions and defer Back pressed during folder opening until the transition finishes.
+- Restore the Library scroll position when returning from a folder.
+- Respect Android's system animator duration scale, including reduced-motion settings.
+- Preserve the application ID, signing key, SQLite database version 3, saved memories, connections, and local model files. No new dependencies or database migration.
+
 ## 0.6.20 — The Memory Archive
 
 - Replace the high-saturation Neon Forest treatment with a warm charcoal, paper, ink, and muted-brass archive palette.
