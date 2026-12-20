@@ -75,6 +75,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Package source inspection bundle
+        if: always()
+        run: |
+          if [ -d workspace/OmniMind ]; then
+            (cd workspace && zip -qr "$GITHUB_WORKSPACE/OmniMind-source-inspection.zip" OmniMind \
+              -x "OmniMind/.gradle/*" "OmniMind/.kotlin/*" "OmniMind/app/build/*" \
+                 "OmniMind/build/*" "OmniMind/release.keystore" "OmniMind/release.properties")
+          fi
+
+      - name: Upload source inspection bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmniMind-source-inspection-${{ github.sha }}
+          path: OmniMind-source-inspection.zip
+          if-no-files-found: warn
+          retention-days: 3
+
   signed-release:
     name: Build and publish signed release
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
