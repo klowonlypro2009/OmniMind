@@ -45,7 +45,10 @@ public final class AutoMemoryCaptureEngine {
             "race", "racial", "ethnicity", "ethnic", "indigenous", "immigration",
             "refugee", "election", "candidate", "campaign", "democrat", "republican",
             "socialist", "communist", "conservative", "liberal", "leftist", "right wing",
-            "trade union", "union member"
+            "trade union", "union member", "bible", "quran", "koran", "torah",
+            "church", "mosque", "temple", "prayer", "worship", "faith",
+            "alcohol", "beer", "wine", "liquor", "smoking", "cigarette", "vape",
+            "nicotine", "marijuana", "cannabis", "gambling", "addiction", "substance"
     ));
 
     private AutoMemoryCaptureEngine() { }
