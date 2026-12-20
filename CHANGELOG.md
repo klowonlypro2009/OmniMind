@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.24 — Home screen polish
+
+- Tighten Home spacing and hierarchy to give the Ask area, capture actions, and recent memories a better fit on a phone screen.
+- Use compact folder-style cards for Home's recent memories while retaining the existing fuller Library card layout.
+- Normalize memory previews and suppress punctuation-only excerpts so cards do not display stray markers such as `:` or `...`.
+- Add a first-memory empty state with a direct create action.
+- Bump to version 0.6.24 / version code 30. Preserve package ID, signing certificate, SQLite database version 4, memories, folders, connections, local models, and updater behavior. No new dependencies or AI/model changes.
+
+
 ## 0.6.23 — Folder-shaped memories and focused Home
 
 - Replace plain document-like memory cards with paper folder cards. Each card has a raised category tab, muted category color, paper body, readable title/preview, and compact date metadata.
