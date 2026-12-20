@@ -115,7 +115,7 @@ replace_once(intelligence,
 '''        if (question == null || question.trim().isEmpty()) return false;
         String q = norm(question);''',
 '''        if (question == null || question.trim().isEmpty()) return false;
-        if (PersonalMemoryEngine.isProfileQuestion(question)) return true;
+        if (PersonalMemoryEngine.shouldRecallPersonalContext(question)) return true;
         String q = norm(question);''')
 
 old_recall = '''                final IntelligenceEngine.Result result;
@@ -139,6 +139,18 @@ new_recall = '''                final IntelligenceEngine.Result result;
                     enrichedContextPacket = PersonalMemoryEngine.enrich(
                             result.contextPacket, question, memories, retrievedMemories, connectedMemories);'''
 replace_once(main, old_recall, new_recall)
+
+replace_once(main,
+'''                    if (!result.hasEvidence) {
+                        askAnswerText.setText(result.answer);
+                        finishAskRequest();
+                        return;
+                    }''',
+'''                    if (!result.hasEvidence && !PersonalMemoryEngine.shouldRecallPersonalContext(question)) {
+                        askAnswerText.setText(result.answer);
+                        finishAskRequest();
+                        return;
+                    }''')
 
 replace_once(main,
 '''                    String memoryPrompt = result.contextPacket +''',
@@ -202,7 +214,8 @@ grep -q 'versionName = "0.6.13"' "$GRADLE_FILE"
 grep -Fq 'activeMemoryListQuery' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 grep -Fq 'applyMemoryListSearch' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 grep -Fq 'PersonalMemoryEngine.enrich' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
-grep -Fq 'PersonalMemoryEngine.isProfileQuestion(question)' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/IntelligenceEngine.java"
+grep -Fq 'PersonalMemoryEngine.shouldRecallPersonalContext(question)' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/IntelligenceEngine.java"
+grep -Fq 'PersonalMemoryEngine.shouldRecallPersonalContext(question)' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 grep -Fq 'private fun generateMemoryStreaming' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/OnDeviceAiRuntime.kt"
 grep -Fq 'memory_connections' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
 grep -Fq 'private static final int DATABASE_VERSION = 3;' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
