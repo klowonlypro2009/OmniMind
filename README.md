@@ -9,6 +9,8 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 - Animate the folder's front flap in perspective as it opens, transition into its contents, and reverse the motion when returning to the library.
 - Use simplified memory cards, a dedicated folder search action, and icon-based navigation.
 - Reduce Settings to compact Storage, On-device AI, Updates, and About sections.
+
+- The 0.6.19 preparation script applies a small compatibility fix after the main UI patch and verifies the reversible folder animation hooks before building.
 - Keep the Neon Forest green palette, application ID, signing certificate, SQLite database version 3, saved memories, connections, model files, backups, and update behavior unchanged.
 
 ## Previous Neon Forest interface in 0.6.18
