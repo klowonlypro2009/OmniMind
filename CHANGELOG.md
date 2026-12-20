@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.16 — Full Home, Settings, memory storage, and updater redesign
+
+- Rework Home with a clearer capture-first layout, focused Ask area, clean answer space, and compact library summary.
+- Add Home, Memories, and Settings destinations plus a reworked overflow menu for storage, backups, local AI, and updates.
+- Show the real app-private SQLite database path and the database/WAL/SHM sizes, memory count, and connection count. Add copy-path, backup, and restore actions.
+- Keep the existing SQLite database at version 3; no destructive migration, uninstall, or reset is required.
+- Check GitHub releases automatically when enabled, download checksum-verified APKs over Wi-Fi by default, allow explicit mobile-data downloads, and resume completed downloads after app restarts.
+- Use Android PackageInstaller sessions with result callbacks. Android's required user confirmation remains part of the installation; silent app self-installation is not supported.
+- Preserve existing memories and connections, app ID, local model files, and release signing certificate.
+
 ## 0.6.15 — Profile answer, Memories page, and in-app update flow
 
 - Build broad personal-profile answers from explicit, durable first-person memories only; filter weak notes, junk titles, one-off activities, and save timestamps.
