@@ -66,16 +66,18 @@ jobs:
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
-      - name: Upload prepared source snapshot for QA
+      - name: Package complete prepared source for QA
+        working-directory: workspace
+        run: |
+          zip -qr "$GITHUB_WORKSPACE/prepared-source.zip" OmniMind \
+            -x "OmniMind/.gradle/*" "OmniMind/.kotlin/*" "OmniMind/app/build/*" \
+               "OmniMind/build/*" "OmniMind/release.keystore" "OmniMind/release.properties"
+
+      - name: Upload complete prepared source for QA
         uses: actions/upload-artifact@v4
         with:
           name: OmniMind-prepared-source-${{ github.sha }}
-          path: |
-            workspace/OmniMind/app/src/main/java/com/omnimind/app/**
-            workspace/OmniMind/app/src/main/AndroidManifest.xml
-            workspace/OmniMind/app/build.gradle.kts
-            workspace/OmniMind/app/proguard-rules.pro
-            workspace/OmniMind/app/src/main/res/**
+          path: prepared-source.zip
           if-no-files-found: error
           retention-days: 7
 
