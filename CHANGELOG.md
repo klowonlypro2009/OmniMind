@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.10 — LiteRT-LM JNI/R8 compatibility fix
+
+- Keep LiteRT-LM JNI classes and members from R8 renaming or removal, preventing the native callback lookup failure that caused SIGABRT during generation.
+- Retain CPU-only inference from 0.6.9; no model, memory database, package ID, or signing-key changes.
+- Preserve streaming answers and existing local model and memory storage.
+
 ## 0.6.9 — CPU-only inference stability fix
 
 - Disable the GPU backend and run local inference on the LiteRT-LM CPU backend.
