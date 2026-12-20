@@ -1,6 +1,14 @@
 # OmniMind
 
 
+## Home screen polish in 0.6.24
+
+- Tighten Home spacing and hierarchy so the Ask area, capture actions, and recent memories fit more naturally on a phone screen.
+- Make Home's recent-memory folder cards compact while keeping the fuller Library card layout unchanged.
+- Clean card previews into readable single-line excerpts; hide punctuation-only or otherwise empty snippets instead of showing stray punctuation.
+- Add a useful first-memory empty state with a direct create action.
+- Keep the existing SQLite database version 4, memories, folders, connections, package ID, signing certificate, local model files, and updater behavior unchanged. No new dependencies or AI/model changes.
+
 ## Folder-shaped memories and Home refresh in 0.6.23
 
 - Turn each saved memory card into a small paper folder: a raised category tab, warm paper body, concise title/preview, and compact saved date. Folder tabs use a restrained set of muted archive colors so categories are easier to scan.
@@ -95,7 +103,7 @@ The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two ele
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.23 build chains the 0.6.22 file-library preparation and applies the Home/folder-card update through `scripts/prepare-0.6.23.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.24 build chains the 0.6.23 Home/folder-card preparation and applies the Home screen polish through `scripts/prepare-0.6.24.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -138,7 +146,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.23.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.24.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
