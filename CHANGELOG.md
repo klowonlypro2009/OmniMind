@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.20 — The Memory Archive
+
+- Replace the high-saturation Neon Forest treatment with a warm charcoal, paper, ink, and muted-brass archive palette.
+- Rebuild Home as a reading desk: concise greeting, one Ask field, New memory action, and recent memories on paper cards.
+- Rework Library around the existing categories as archive drawers with counts, search, All / Recent / Pinned / Updated filters, and list/grid mode.
+- Expand a selected memory card into a full-screen editable view with a 400 ms ease-out bounds/transform transition and reverse Back transition.
+- Add gentle press feedback and staggered list entry; respect Android's system animator setting for folder and memory transitions.
+- Reorganize Settings into flat Storage, On-device AI, Updates, and About groups. Use icon tabs with single-line navigation labels.
+- Keep app ID and signing key unchanged. Keep SQLite database version 3 and preserve existing memories, connections, model files, backups, and updater behavior.
+
 ## 0.6.19 — Folder-first product redesign
 
 - Rebuild Home around a compact brand header, one focused Ask OmniMind surface, two clear actions, and a short recent-memory list.
