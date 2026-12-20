@@ -7,6 +7,7 @@
 - Replace category chips with a responsive two-column shelf of custom folder tiles generated from the database's existing memory categories; tapping a folder filters the current list.
 - Refresh the bottom navigation, memory cards, input outlines, and Settings heading to match the shared visual system.
 - Keep the application ID and signing identity unchanged. Preserve SQLite database version 3, memories, connections, model files, backups, and update/install code.
+- Release publishing is gated on CI tests, debug/release builds, and verification of the existing APK signing certificate.
 
 ## 0.6.17 — Eligible no-user-action self-update
 
