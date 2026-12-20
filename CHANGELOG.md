@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.22 — File library and folder management
+
+- Add a persistent folders table through an additive SQLite version 4 migration; preserve the existing memories table, IDs, content, categories, and connections.
+- Upgrade Library folder tiles with colored tabs, configurable folder icons/colors, memory counts, and last-updated metadata.
+- Add create, rename, customize, and delete folder actions. Deleting a folder moves its memories to another folder rather than deleting them.
+- Add document-style memory cards and visible selection state.
+- Add Newest, Oldest, A–Z, and Pinned first sort options.
+- Add long-press multi-selection with bulk move, pin/unpin, and delete actions.
+- Keep the existing grid/list mode and add created/edited timestamps to the memory reader.
+- Preserve package ID, existing signing identity, and local model files; no new Gradle dependencies.
+
+
 ## 0.6.21 — Reversible folder navigation
 
 - Add an approximately 300 ms horizontal folder transition: the Library shifts slightly left and fades while the selected folder enters from the right.

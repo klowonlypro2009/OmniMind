@@ -1,5 +1,17 @@
 # OmniMind
 
+
+## File library experience in 0.6.22
+
+- Give folder rows real colored folder tabs and configurable folder icons, with memory counts and the last-updated date.
+- Add persistent folder metadata in a new SQLite `folders` table. Existing memory rows and their `category` values stay in place; the migration is additive and does not recreate the memories table.
+- Create, rename, recolor, change the icon of, and delete folders. Deleting a folder moves its memories to a safe remaining folder instead of deleting them.
+- Upgrade memory cards with a document glyph, selection indicator, category, date, preview, and pin control.
+- Add Newest, Oldest, A–Z, and Pinned first sorting, plus long-press multi-select for moving, pinning, and deleting memories.
+- Keep the existing grid/list switch and open-memory reader/editor, now showing created and edited timestamps.
+- Continue using Java, native Android Views, the current app ID, signing key, and existing memory category field. No new dependencies are required.
+
+
 OmniMind is a local-first Android personal memory assistant. Memories remain in the app's private SQLite database, and the optional Qwen3-0.6B model runs on-device after it is imported.
 
 ## Folder navigation in 0.6.21
@@ -76,7 +88,7 @@ The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two ele
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.21 build chains the reviewed 0.6.20 preparation and applies the reversible folder-navigation update through `scripts/prepare-0.6.21.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.22 build chains the 0.6.21 folder-navigation preparation and applies the file-library update through `scripts/prepare-0.6.22.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -119,7 +131,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.21.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.22.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
@@ -134,7 +146,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.21`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.22`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
