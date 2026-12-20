@@ -1,6 +1,16 @@
 # OmniMind
 
 
+## Personal knowledge workspace in 0.6.25
+
+- Rework Home into a personal workspace: Ask memories, create a memory, browse folders, see the current active or paused goal, and revisit up to three recent memories.
+- Give Home its own compact folder-memory layout; retain the full reader/list card layout in Library. Keep Home previews privacy-aware: hide Personal-folder contents and common private-looking identifiers, contact details, and profile fields.
+- Refine Library into two clear sections: Folders and Goals. Folder rows show the name, memory count, and update information on separate lines to prevent clipping.
+- Add first-class offline goals with descriptions, reasons, optional target dates, Active/Paused/Completed/Archived states, ordered milestones, progress, next actions, and links to existing memories.
+- Show goal focus and progress on Home; search goals by title, description, reason, status, and milestone.
+- Include folders, colors/icons, goals, milestones, and goal-memory links in backup/restore. Older v1 backups remain importable; restore merges missing records and does not overwrite local memory rows or existing folder styles.
+- Add SQLite version 5 tables with additive migration from version 4. Preserve existing memories, folders, connections, local models, package ID, signing certificate, and update flow. No new dependencies or cloud service.
+
 ## Home screen polish in 0.6.24
 
 - Tighten Home spacing and hierarchy so the Ask area, capture actions, and recent memories fit more naturally on a phone screen.
@@ -103,7 +113,7 @@ The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two ele
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.24 build chains the 0.6.23 Home/folder-card preparation and applies the Home screen polish through `scripts/prepare-0.6.24.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.25 build chains the 0.6.24 Home/folder-card preparation and applies the personal knowledge workspace update through `scripts/prepare-0.6.25.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -146,7 +156,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.24.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.25.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
