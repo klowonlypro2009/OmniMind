@@ -64,6 +64,8 @@ public class AutoMemoryCaptureEngineTest {
         assertNull(AutoMemoryCaptureEngine.extract("I am interested in dating boys and girls."));
         assertNull(AutoMemoryCaptureEngine.extract("I prefer the conservative political party."));
         assertNull(AutoMemoryCaptureEngine.extract("I am proud of my ethnic background."));
+        assertNull(AutoMemoryCaptureEngine.extract("I prefer studying the Bible every evening."));
+        assertNull(AutoMemoryCaptureEngine.extract("I enjoy drinking beer with dinner."));
     }
 
     @Test
