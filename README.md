@@ -2,6 +2,12 @@
 
 OmniMind is a local-first Android personal memory assistant. Memories remain in the app's private SQLite database, and the optional Qwen3-0.6B model runs on-device after it is imported.
 
+## Self-update behavior in 0.6.17
+
+- When installing an update from within OmniMind, request Android's no-user-action self-update path where the device allows it.
+- This requires the app to have permission to install packages, meet Android's target-SDK requirements, and be installing itself. Android can still return a user-confirmation request; OmniMind keeps that callback as the fallback.
+- APKs are still checksum-verified before installation, and downloads remain Wi-Fi-only by default unless mobile data is explicitly enabled.
+
 ## Complete Home, Settings, storage, and updater redesign in 0.6.16
 
 - Rework Home around thought capture, a focused "Ask your mind" area, concise answer space, and a small memory-library summary rather than a full memory list.
@@ -14,7 +20,7 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.16 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.16.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.17 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.17.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -72,7 +78,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.16`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.17`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
