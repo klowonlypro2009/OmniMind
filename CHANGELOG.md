@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.23 — Folder-shaped memories and focused Home
+
+- Replace plain document-like memory cards with paper folder cards. Each card has a raised category tab, muted category color, paper body, readable title/preview, and compact date metadata.
+- Use the folder-card design on both Home's recent memories and the Library memory list. Preserve the existing memory detail/editor transition, long-press selection, pinning, sorting, and bulk actions.
+- Refine Home spacing and hierarchy, replace the Library-like title with a Home introduction, and make the Ask button reliably stay on one line.
+- Put New memory and Browse folders side by side as balanced primary/secondary actions.
+- Bump the app to version 0.6.23 / version code 29. Preserve app ID, signing identity, SQLite database version 4, existing memories, folders, connections, model files, and updater behavior. No new Gradle dependencies.
+
+
 ## 0.6.22 — File library and folder management
 
 - Add a persistent folders table through an additive SQLite version 4 migration; preserve the existing memories table, IDs, content, categories, and connections.
