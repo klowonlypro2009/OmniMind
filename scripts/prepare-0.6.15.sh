@@ -75,6 +75,15 @@ replace_once(main,
         memoriesScroll.setVisibility(View.GONE);''')
 
 replace_once(main,
+'''        setContentView(createScreen());
+        renderMemories();
+        registerUpdateDownloadReceiver();''',
+'''        setContentView(createScreen());
+        handlePackageInstallerStatus(getIntent());
+        renderMemories();
+        registerUpdateDownloadReceiver();''')
+
+replace_once(main,
 '''        page.addView(askAnswerCard, answerCardLp);
 
         categoryGroup = new ChipGroup(this);''',
@@ -171,7 +180,8 @@ replace_once(main,
 replace_once(main,
 '''    private static final int REQUEST_INSTALL_PERMISSION = 7304;''',
 '''    private static final int REQUEST_INSTALL_PERMISSION = 7304;
-    private static final int REQUEST_INSTALL_RESULT = 7305;''')
+    private static final String ACTION_UPDATE_INSTALL_STATUS =
+            "com.omnimind.app.UPDATE_INSTALL_STATUS";''')
 
 replace_once(main,
 '''        if (requestCode == REQUEST_INSTALL_PERMISSION) {
@@ -191,19 +201,6 @@ replace_once(main,
             }
             return;
         }
-        if (requestCode == REQUEST_INSTALL_RESULT) {
-            if (resultCode == RESULT_OK) {
-                Toast.makeText(this, "Update installed. Opening OmniMind…", Toast.LENGTH_SHORT).show();
-                Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
-                if (launch != null) {
-                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                    startActivity(launch);
-                }
-            } else {
-                Toast.makeText(this, "Update installation was cancelled or did not complete.", Toast.LENGTH_LONG).show();
-            }
-            return;
-        }
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;''')
 
 replace_once(main,
@@ -212,14 +209,101 @@ replace_once(main,
         install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(install);''',
-'''        Intent install = new Intent(Intent.ACTION_INSTALL_PACKAGE);
-        install.setData(pendingInstallUri);
-        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        install.putExtra(Intent.EXTRA_RETURN_RESULT, true);
-        startActivityForResult(install, REQUEST_INSTALL_RESULT);''')
+'''        final Uri apkUri = pendingInstallUri;
+        Toast.makeText(this, "Preparing the verified update for Android…", Toast.LENGTH_SHORT).show();
+        try {
+            updateExecutor.execute(() -> {
+                android.content.pm.PackageInstaller installer = getPackageManager().getPackageInstaller();
+                int sessionId = -1;
+                try {
+                    android.content.pm.PackageInstaller.SessionParams params =
+                            new android.content.pm.PackageInstaller.SessionParams(
+                                    android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                    sessionId = installer.createSession(params);
+                    try (android.content.pm.PackageInstaller.Session session =
+                                 installer.openSession(sessionId)) {
+                        try (InputStream input = getContentResolver().openInputStream(apkUri);
+                             OutputStream output = session.openWrite("base.apk", 0, -1L)) {
+                            if (input == null) throw new IOException("Verified APK could not be opened.");
+                            byte[] buffer = new byte[64 * 1024];
+                            int count;
+                            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                            output.flush();
+                            session.fsync(output);
+                        }
+
+                        Intent statusIntent = new Intent(getApplicationContext(), MainActivity.class);
+                        statusIntent.setAction(ACTION_UPDATE_INSTALL_STATUS);
+                        statusIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                                Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        android.app.PendingIntent statusPendingIntent =
+                                android.app.PendingIntent.getActivity(
+                                        getApplicationContext(), sessionId, statusIntent,
+                                        android.app.PendingIntent.FLAG_UPDATE_CURRENT |
+                                                android.app.PendingIntent.FLAG_MUTABLE);
+                        session.commit(statusPendingIntent.getIntentSender());
+                    }
+
+                    getSharedPreferences("omnimind_updates", MODE_PRIVATE).edit()
+                            .remove("pending_install_uri").remove("pending_install_sha256").commit();
+                    runOnUiThread(() -> {
+                        pendingInstallUri = null;
+                        pendingInstallSha256 = null;
+                    });
+                } catch (Exception error) {
+                    if (sessionId >= 0) {
+                        try { installer.abandonSession(sessionId); } catch (Exception ignored) { }
+                    }
+                    runOnUiThread(() -> Toast.makeText(this,
+                            "Android could not start the update: " + safeError(error),
+                            Toast.LENGTH_LONG).show());
+                }
+            });
+        } catch (RuntimeException rejected) {
+            Toast.makeText(this, "The update installer is busy. Please try again.",
+                    Toast.LENGTH_LONG).show();
+        }''')
 
 replace_once(main,
 '''    private void warmUpLocalAiModel() {''',
+'''    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handlePackageInstallerStatus(intent);
+    }
+
+    /** Handles PackageInstaller status callbacks and displays Android's required confirmation. */
+    private void handlePackageInstallerStatus(Intent intent) {
+        if (intent == null || !ACTION_UPDATE_INSTALL_STATUS.equals(intent.getAction())) return;
+        int status = intent.getIntExtra(
+                android.content.pm.PackageInstaller.EXTRA_STATUS,
+                Integer.MIN_VALUE);
+        if (status == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirmation = null;
+            if (Build.VERSION.SDK_INT >= 33) {
+                confirmation = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+            } else {
+                android.os.Parcelable value = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (value instanceof Intent) confirmation = (Intent) value;
+            }
+            if (confirmation != null) {
+                startActivity(confirmation);
+            } else {
+                Toast.makeText(this, "Android requires you to confirm the update.", Toast.LENGTH_LONG).show();
+            }
+        } else if (status == android.content.pm.PackageInstaller.STATUS_SUCCESS) {
+            Toast.makeText(this, "OmniMind updated successfully.", Toast.LENGTH_LONG).show();
+        } else if (status != Integer.MIN_VALUE) {
+            String detail = intent.getStringExtra(
+                    android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE);
+            Toast.makeText(this, "Update was not installed" +
+                    (detail == null || detail.trim().isEmpty() ? "." : ": " + detail),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void warmUpLocalAiModel() {''')
 '''    private MaterialButton createPageNavigationButton(String label) {
         MaterialButton button = new MaterialButton(this);
         button.setText(label);
