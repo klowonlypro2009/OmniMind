@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="\${1:?Usage: prepare-0.6.16.sh <extracted-project-dir>}"
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="${1:?Usage: prepare-0.6.16.sh <extracted-project-dir>}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 PATCH_B64="$REPO_DIR/patches/0.6.16/home-storage-updater.patch.gz.b64"
 TEMP_PATCH="$(mktemp)"
