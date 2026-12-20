@@ -2,7 +2,36 @@
 
 OmniMind is a local-first Android personal memory assistant. Memories remain in the app's private SQLite database, and the optional Qwen3-0.6B model runs on-device after it is imported.
 
-## Folder-first interface in 0.6.19
+## The Memory Archive in 0.6.20
+
+OmniMind moves from a neon dashboard to a quieter personal archive: warm charcoal, paper-like memory cards, and a restrained brass accent.
+
+- Home becomes a reading desk with a concise greeting, one Ask field, a New memory action, and recent memory cards.
+- Library presents the existing categories as archive drawers with memory counts, search, All / Recent / Pinned / Updated filters, and list/grid viewing.
+- Opening a memory expands the same paper card into a full-screen editable view. The 400 ms ease-out bounds/transform transition reverses on Back.
+- Cards have light press feedback and list entries fade in with a small stagger. Folder and card transitions honor Android's system animator setting.
+- Settings use four flat groups—Storage, On-device AI, Updates, and About—with dividers rather than nested cards.
+- Bottom navigation uses custom icon-and-label tabs; labels are single-line and ellipsized instead of wrapping.
+
+### Archive design tokens
+
+| Token | Value |
+|---|---|
+| Background | `#191815` |
+| Surface | `#24221D` |
+| Raised surface | `#2D2A23` |
+| Primary text | `#F1ECE2` |
+| Secondary text | `#B5AD9D` |
+| Brass accent | `#B09769` |
+| Memory paper | `#E8E0D1` |
+| Paper ink | `#29251E` |
+| Divider | `#403B32` |
+
+The intended title/body pairing is Lora + Inter (both available from Google Fonts). To keep the app immediately offline-capable and avoid downloading fonts at runtime, this build uses Android's local serif and sans-serif families as fallbacks. The type scale is 30sp display, 24sp screen title, 19sp memory title, 16sp body, 14sp supporting text, and 12sp metadata.
+
+The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two elevation levels (flat and 2–3dp). The app continues to use Java + native Android Views, matching the current project so the implementation remains practical to maintain from Code On The Go.
+
+## Previous folder-first interface in 0.6.19
 
 - Rebuild Home as a focused workspace for asking OmniMind, creating a memory, and revisiting recent memories. Remove the large marketing panel and decorative micro-labels.
 - Turn Library into a real folder browser using the categories already stored in the existing database. Opening a folder enters a separate contents view; Back and Android Back return to the folder grid.
@@ -39,7 +68,7 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.19 build applies the reviewed stability and memory improvements, then layers the folder-first interface through `scripts/prepare-0.6.19.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.20 build applies the reviewed stability and memory improvements, then layers the Memory Archive interface through `scripts/prepare-0.6.20.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -82,7 +111,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.19.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.20.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
@@ -97,7 +126,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.19`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.20`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
