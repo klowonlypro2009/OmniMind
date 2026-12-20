@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.17 — Eligible no-user-action self-update
+
+- Declare Android's normal UPDATE_PACKAGES_WITHOUT_USER_ACTION permission.
+- Set PackageInstaller sessions to request USER_ACTION_NOT_REQUIRED on Android 12 and later, enabling silent in-app self-updates when Android's installer, target SDK, and package-install permission requirements are satisfied.
+- Keep STATUS_PENDING_USER_ACTION handling as the fallback whenever the device requires user confirmation.
+- Preserve Wi-Fi-first verified update downloads, SQLite database version 3, memories, connections, application ID, model files, and release signing identity.
+
 ## 0.6.16 — Full Home, Settings, memory storage, and updater redesign
 
 - Rework Home with a clearer capture-first layout, focused Ask area, clean answer space, and compact library summary.
