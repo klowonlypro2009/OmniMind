@@ -156,7 +156,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.26.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.27.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
