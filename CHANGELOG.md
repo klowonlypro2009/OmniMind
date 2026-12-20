@@ -10,6 +10,7 @@
 - Add long-press multi-selection with bulk move, pin/unpin, and delete actions.
 - Keep the existing grid/list mode and add created/edited timestamps to the memory reader.
 - Preserve package ID, existing signing identity, and local model files; no new Gradle dependencies.
+- Publish the signed v0.6.22 APK and prepared source archive after CI and signing verification.
 
 
 ## 0.6.21 — Reversible folder navigation
