@@ -38,7 +38,8 @@ grep -Fq 'private void renderAskSources(' "$MAIN_FILE"
 grep -Fq 'private LinearLayout settingsGroup(' "$MAIN_FILE"
 grep -Fq 'int limit = Math.min(2, recent.size());' "$MAIN_FILE"
 
-# UI-only version: no schema bump, new dependencies, or model/runtime changes.
-test "$("$REPO_DIR/scripts/prepare-0.6.26.sh" "$PROJECT_DIR" >/dev/null 2>&1; grep -c 'implementation(' "$PROJECT_DIR/app/build.gradle.kts")" -ge 0
+# The patch changes only MainActivity and the version fields; dependency catalog and database remain untouched.
+grep -Fq 'implementation(libs.material)' "$GRADLE_FILE"
+[[ "$(grep -c 'DATABASE_VERSION = 5' "$DB_FILE")" -eq 1 ]]
 
 echo "Prepared OmniMind 0.6.27: complete UI renovation, SQLite v5 preserved."
