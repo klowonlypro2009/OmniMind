@@ -2,7 +2,16 @@
 
 OmniMind is a local-first Android personal memory assistant. Memories remain in the app's private SQLite database, and the optional Qwen3-0.6B model runs on-device after it is imported.
 
-## Neon Forest interface in 0.6.18
+## Folder-first interface in 0.6.19
+
+- Rebuild Home as a focused workspace for asking OmniMind, creating a memory, and revisiting recent memories. Remove the large marketing panel and decorative micro-labels.
+- Turn Library into a real folder browser using the categories already stored in the existing database. Opening a folder enters a separate contents view; Back and Android Back return to the folder grid.
+- Animate the folder's front flap in perspective as it opens, transition into its contents, and reverse the motion when returning to the library.
+- Use simplified memory cards, a dedicated folder search action, and icon-based navigation.
+- Reduce Settings to compact Storage, On-device AI, Updates, and About sections.
+- Keep the Neon Forest green palette, application ID, signing certificate, SQLite database version 3, saved memories, connections, model files, backups, and update behavior unchanged.
+
+## Previous Neon Forest interface in 0.6.18
 
 - Introduce a deep-forest visual system with electric-lime accents, quiet green borders, rounded surfaces, and restrained highlight treatment.
 - Rework Home around a clearer capture hero, local-AI status, focused Ask area, and a memory-vault entry point.
@@ -28,7 +37,7 @@ OmniMind is a local-first Android personal memory assistant. Memories remain in 
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.18 build applies the reviewed stability and memory improvements, then layers the Neon Forest interface through `scripts/prepare-0.6.18.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.19 build applies the reviewed stability and memory improvements, then layers the folder-first interface through `scripts/prepare-0.6.19.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -71,7 +80,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.18.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.19.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
@@ -86,7 +95,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.18`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.19`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
