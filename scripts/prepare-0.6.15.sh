@@ -266,44 +266,6 @@ replace_once(main,
 
 replace_once(main,
 '''    private void warmUpLocalAiModel() {''',
-'''    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        handlePackageInstallerStatus(intent);
-    }
-
-    /** Handles PackageInstaller status callbacks and displays Android's required confirmation. */
-    private void handlePackageInstallerStatus(Intent intent) {
-        if (intent == null || !ACTION_UPDATE_INSTALL_STATUS.equals(intent.getAction())) return;
-        int status = intent.getIntExtra(
-                android.content.pm.PackageInstaller.EXTRA_STATUS,
-                Integer.MIN_VALUE);
-        if (status == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            Intent confirmation = null;
-            if (Build.VERSION.SDK_INT >= 33) {
-                confirmation = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
-            } else {
-                android.os.Parcelable value = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (value instanceof Intent) confirmation = (Intent) value;
-            }
-            if (confirmation != null) {
-                startActivity(confirmation);
-            } else {
-                Toast.makeText(this, "Android requires you to confirm the update.", Toast.LENGTH_LONG).show();
-            }
-        } else if (status == android.content.pm.PackageInstaller.STATUS_SUCCESS) {
-            Toast.makeText(this, "OmniMind updated successfully.", Toast.LENGTH_LONG).show();
-        } else if (status != Integer.MIN_VALUE) {
-            String detail = intent.getStringExtra(
-                    android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE);
-            Toast.makeText(this, "Update was not installed" +
-                    (detail == null || detail.trim().isEmpty() ? "." : ": " + detail),
-                    Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void warmUpLocalAiModel() {''')
 '''    private MaterialButton createPageNavigationButton(String label) {
         MaterialButton button = new MaterialButton(this);
         button.setText(label);
@@ -350,6 +312,43 @@ replace_once(main,
             return;
         }
         super.onBackPressed();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handlePackageInstallerStatus(intent);
+    }
+
+    /** Handles PackageInstaller status callbacks and displays the required confirmation. */
+    private void handlePackageInstallerStatus(Intent intent) {
+        if (intent == null || !ACTION_UPDATE_INSTALL_STATUS.equals(intent.getAction())) return;
+        int status = intent.getIntExtra(
+                android.content.pm.PackageInstaller.EXTRA_STATUS,
+                Integer.MIN_VALUE);
+        if (status == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirmation = null;
+            if (Build.VERSION.SDK_INT >= 33) {
+                confirmation = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+            } else {
+                android.os.Parcelable value = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (value instanceof Intent) confirmation = (Intent) value;
+            }
+            if (confirmation != null) {
+                startActivity(confirmation);
+            } else {
+                Toast.makeText(this, "Android requires you to confirm the update.", Toast.LENGTH_LONG).show();
+            }
+        } else if (status == android.content.pm.PackageInstaller.STATUS_SUCCESS) {
+            Toast.makeText(this, "OmniMind updated successfully.", Toast.LENGTH_LONG).show();
+        } else if (status != Integer.MIN_VALUE) {
+            String detail = intent.getStringExtra(
+                    android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE);
+            Toast.makeText(this, "Update was not installed" +
+                    (detail == null || detail.trim().isEmpty() ? "." : ": " + detail),
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     private void warmUpLocalAiModel() {''')
