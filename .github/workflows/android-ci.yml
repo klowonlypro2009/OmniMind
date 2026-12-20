@@ -25,7 +25,7 @@ on:
       version_tag:
         description: "Release tag to build (must match the source version)"
         required: true
-        default: "v0.6.16"
+        default: "v0.6.17"
         type: string
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
-          if ! bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.16.sh" "$GITHUB_WORKSPACE/workspace/OmniMind" > "$GITHUB_WORKSPACE/prepare-source.log" 2>&1; then
+          if ! bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.17.sh" "$GITHUB_WORKSPACE/workspace/OmniMind" > "$GITHUB_WORKSPACE/prepare-source.log" 2>&1; then
             cat "$GITHUB_WORKSPACE/prepare-source.log"
             exit 1
           fi
@@ -108,7 +108,7 @@ jobs:
   signed-release:
     name: Build and publish signed release
     needs: debug-build
-    if: ${{ success() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'PUBLISH_OMNIMIND_0.6.16'))) }}
+    if: ${{ success() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'PUBLISH_OMNIMIND_0.6.17'))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -136,7 +136,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
-          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.16.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
+          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.17.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
           cd workspace/OmniMind
           VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
           VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)"
@@ -147,7 +147,7 @@ jobs:
             RELEASE_TAG="$GITHUB_REF_NAME"
           fi
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            RELEASE_TAG="v0.6.16"
+            RELEASE_TAG="v0.6.17"
           fi
           test "v$VERSION_NAME" = "$RELEASE_TAG"
           chmod +x gradlew
