@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_DIR="\${1:?Usage: prepare-0.6.15.sh <extracted-project-dir>}"
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="${1:?Usage: prepare-0.6.15.sh <extracted-project-dir>}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 bash "$REPO_DIR/scripts/prepare-0.6.14.sh" "$PROJECT_DIR"
