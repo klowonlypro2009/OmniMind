@@ -199,7 +199,7 @@ if (runtimeText.count(marker) != 1) throw new Error("Memory streaming insertion 
 runtime.write_text(runtimeText.replace(marker, memory_stream + marker, 1), encoding="utf-8");
 
 replace_once(runtime,
-"""            "Answer directly in one to three short sentences." """,
+'            "Answer directly in one to three short sentences."',
 """            "Respond conversationally in your own words, like a helpful personal assistant. " +
             "Interpret the question and synthesize relevant evidence instead of repeating a fixed retrieval template. " +
             "Do not invent personal facts. Keep the answer concise and grounded in the supplied memories." """);
