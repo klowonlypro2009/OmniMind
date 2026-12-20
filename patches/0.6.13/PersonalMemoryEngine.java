@@ -137,6 +137,19 @@ public final class PersonalMemoryEngine {
         return extra.length() > 0 ? base + extra : base;
     }
 
+    /**
+     * Determines whether the question needs the user's cross-memory context even
+     * when ordinary keyword retrieval finds no exact lexical match.
+     */
+    public static boolean shouldRecallPersonalContext(String question) {
+        if (isProfileQuestion(question)) return true;
+        if (!isPersonalQuestion(question)) return false;
+        return hasAny(question, "goal", "goals", "ambition", "ambitions", "priority",
+                "priorities", "plan", "plans", "working on", "progress", "improve",
+                "improved", "learning", "learned", "studying", "development",
+                "history", "timeline", "experience", "experiences", "future");
+    }
+
     private static Layer classify(MemoryDatabase.Memory m) {
         String text = norm(safe(m.title) + " " + safe(m.content) + " " + safe(m.tags) + " " + safe(m.category));
         if ("personal".equals(norm(m.category)) ||
