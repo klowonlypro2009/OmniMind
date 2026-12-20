@@ -103,7 +103,11 @@ public final class PersonalMemoryEngine {
             layer(extra, "GOALS AND PRIORITIES", goals, 3);
             layer(extra, "IMPORTANT EVENTS AND EXPERIENCES", episodes, 3);
             layer(extra, "LEARNING AND DEVELOPMENT", growth, 3);
-            layer(extra, "CONNECTED OR RELATED MEMORIES", new ArrayList<>(links.values()), 4);
+            if (links.isEmpty()) {
+                extra.append("\nCONNECTED OR RELATED MEMORIES:\n  - No explicit or strong suggested memory links were found.\n");
+            } else {
+                layer(extra, "CONNECTED OR RELATED MEMORIES", new ArrayList<>(links.values()), 4);
+            }
             extra.append("\nPROFILE RULE: Do not treat a recent sample as the user's complete identity.");
         } else if (goalIntent) {
             layer(extra, "GOALS AND PRIORITIES", goals, 3);
