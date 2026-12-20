@@ -194,9 +194,10 @@ memory_stream = r"""    /**
     }
 
 """
-const runtimeText = runtime.read_text(encoding="utf-8");
-if (runtimeText.count(marker) != 1) throw new Error("Memory streaming insertion point is not unique");
-runtime.write_text(runtimeText.replace(marker, memory_stream + marker, 1), encoding="utf-8");
+runtime_text = runtime.read_text(encoding="utf-8")
+if runtime_text.count(marker) != 1:
+    raise SystemExit("Memory streaming insertion point is not unique")
+runtime.write_text(runtime_text.replace(marker, memory_stream + marker, 1), encoding="utf-8")
 
 
 PY
