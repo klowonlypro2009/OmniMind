@@ -46,6 +46,7 @@ replace_once(main,
                 // A previous explicit list search is cleared when the user starts a new question.
                 if (!activeMemoryListQuery.isEmpty()) {
                     activeMemoryListQuery = "";
+                    if (searchMemoriesButton != null) searchMemoriesButton.setText("Search");
                     mainHandler.post(MainActivity.this::renderMemories);
                 }
                 searchLayout.setError(null);''')
