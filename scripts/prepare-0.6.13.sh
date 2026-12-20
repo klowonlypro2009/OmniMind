@@ -109,6 +109,14 @@ replace_once(main,
 '''        final String query = searchInput == null ? "" : searchInput.getText().toString().trim();''',
 '''        final String query = activeMemoryListQuery;''')
 
+intelligence = root / "app/src/main/java/com/omnimind/app/IntelligenceEngine.java"
+replace_once(intelligence,
+'''        if (question == null || question.trim().isEmpty()) return false;
+        String q = norm(question);''',
+'''        if (question == null || question.trim().isEmpty()) return false;
+        if (PersonalMemoryEngine.isProfileQuestion(question)) return true;
+        String q = norm(question);''')
+
 old_recall = '''                final IntelligenceEngine.Result result;
                 try {
                     List<MemoryDatabase.Memory> memories = database.getMemories("", "All");
@@ -193,6 +201,7 @@ grep -q 'versionName = "0.6.13"' "$GRADLE_FILE"
 grep -Fq 'activeMemoryListQuery' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 grep -Fq 'applyMemoryListSearch' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 grep -Fq 'PersonalMemoryEngine.enrich' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
+grep -Fq 'PersonalMemoryEngine.isProfileQuestion(question)' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/IntelligenceEngine.java"
 grep -Fq 'private fun generateMemoryStreaming' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/OnDeviceAiRuntime.kt"
 grep -Fq 'memory_connections' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
 grep -Fq 'private static final int DATABASE_VERSION = 3;' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
