@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 public final class PersonalMemoryEngine {
     private static final Pattern WORDS = Pattern.compile("[\\p{L}\\p{N}]{3,}");
     private static final int EXTRA_LIMIT = 1900;
-    private static final int ITEM_LIMIT = 340;
+    private static final int ITEM_LIMIT = 140;
     private static final Set<String> STOP = new HashSet<>(Arrays.asList(
             "about", "after", "again", "also", "and", "are", "because", "been", "before",
             "but", "can", "did", "does", "for", "from", "have", "how", "into", "its",
@@ -102,35 +102,35 @@ public final class PersonalMemoryEngine {
                 .append("\nConnect details only when the saved evidence supports the relationship.\n");
         if (profileIntent) {
             layer(extra, "STABLE PROFILE — preferences, interests, background", profile, 3);
-            layer(extra, "GOALS AND PRIORITIES", goals, 3);
-            layer(extra, "IMPORTANT EVENTS AND EXPERIENCES", episodes, 3);
-            layer(extra, "LEARNING AND DEVELOPMENT", growth, 3);
+            layer(extra, "GOALS AND PRIORITIES", goals, 1);
+            layer(extra, "IMPORTANT EVENTS AND EXPERIENCES", episodes, 1);
+            layer(extra, "LEARNING AND DEVELOPMENT", growth, 1);
             if (links.isEmpty()) {
                 extra.append("\nCONNECTED OR RELATED MEMORIES:\n  - No explicit or strong suggested memory links were found.\n");
             } else {
-                layer(extra, "CONNECTED OR RELATED MEMORIES", new ArrayList<>(links.values()), 4);
+                layer(extra, "CONNECTED OR RELATED MEMORIES", new ArrayList<>(links.values()), 2);
             }
             extra.append("\nPROFILE RULE: Do not treat a recent sample as the user's complete identity.");
         } else if (goalIntent) {
-            layer(extra, "GOALS AND PRIORITIES", goals, 3);
-            layer(extra, "RELEVANT PERSONAL CONTEXT", profile, 2);
-            layer(extra, "LEARNING AND DEVELOPMENT", growth, 2);
-            layer(extra, "RELATED EXPERIENCES AND CONNECTIONS", new ArrayList<>(links.values()), 4);
+            layer(extra, "GOALS AND PRIORITIES", goals, 2);
+            layer(extra, "RELEVANT PERSONAL CONTEXT", profile, 1);
+            layer(extra, "LEARNING AND DEVELOPMENT", growth, 1);
+            layer(extra, "RELATED EXPERIENCES AND CONNECTIONS", new ArrayList<>(links.values()), 2);
         } else if (growthIntent) {
             layer(extra, "LEARNING AND DEVELOPMENT", growth, 3);
-            layer(extra, "RELATED GOALS", goals, 2);
+            layer(extra, "RELATED GOALS", goals, 1);
             layer(extra, "RELEVANT PERSONAL CONTEXT", profile, 2);
-            layer(extra, "RELATED MEMORIES", new ArrayList<>(links.values()), 4);
+            layer(extra, "RELATED MEMORIES", new ArrayList<>(links.values()), 2);
         } else if (timelineIntent) {
-            layer(extra, "IMPORTANT EVENTS AND EXPERIENCES", episodes, 3);
+            layer(extra, "IMPORTANT EVENTS AND EXPERIENCES", episodes, 2);
             layer(extra, "RELATED GOALS AND DEVELOPMENT", goals, 2);
             layer(extra, "RELATED MEMORIES", new ArrayList<>(links.values()), 4);
         } else {
-            layer(extra, "RELATED MEMORIES — possible connections to retrieved evidence", new ArrayList<>(links.values()), 4);
+            layer(extra, "RELATED MEMORIES — possible connections to retrieved evidence", new ArrayList<>(links.values()), 2);
             if (isPersonalQuestion(question)) {
                 layer(extra, "RELEVANT PERSONAL CONTEXT", profile, 2);
-                layer(extra, "RELEVANT GOALS", goals, 2);
-                layer(extra, "RELEVANT LEARNING AND DEVELOPMENT", growth, 2);
+                layer(extra, "RELEVANT GOALS", goals, 1);
+                layer(extra, "RELEVANT LEARNING AND DEVELOPMENT", growth, 1);
             }
         }
         if (extra.length() > EXTRA_LIMIT) extra.setLength(EXTRA_LIMIT);
