@@ -25,7 +25,7 @@ on:
       version_tag:
         description: "Release tag to build (must match the source version)"
         required: true
-        default: "v0.6.9"
+        default: "v0.6.10"
         type: string
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
-          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.9.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
+          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.10.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
@@ -75,23 +75,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Package source inspection bundle
-        if: always()
-        run: |
-          if [ -d workspace/OmniMind ]; then
-            (cd workspace && zip -qr "$GITHUB_WORKSPACE/OmniMind-source-inspection.zip" OmniMind \
-              -x "OmniMind/.gradle/*" "OmniMind/.kotlin/*" "OmniMind/app/build/*" \
-                 "OmniMind/build/*" "OmniMind/release.keystore" "OmniMind/release.properties")
-          fi
-
-      - name: Upload source inspection bundle
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: OmniMind-source-inspection-${{ github.sha }}
-          path: OmniMind-source-inspection.zip
-          if-no-files-found: warn
-          retention-days: 3
+      
 
   signed-release:
     name: Build and publish signed release
@@ -123,7 +107,7 @@ jobs:
         run: |
           mkdir -p workspace
           unzip -q OmniMind-0.6.8-source.zip -d workspace
-          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.9.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
+          bash "$GITHUB_WORKSPACE/scripts/prepare-0.6.10.sh" "$GITHUB_WORKSPACE/workspace/OmniMind"
           cd workspace/OmniMind
           VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
           VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)"
