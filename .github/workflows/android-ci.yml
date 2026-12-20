@@ -63,15 +63,17 @@ jobs:
           test -f workspace/OmniMind/app/build.gradle.kts
           chmod +x workspace/OmniMind/gradlew
 
-      - name: Run unit tests and build debug APK
+      - name: Run unit tests and build debug plus minified release APKs
         working-directory: workspace/OmniMind
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace
 
-      - name: Upload debug APK
+      - name: Upload validation APKs
         uses: actions/upload-artifact@v4
         with:
-          name: OmniMind-debug-${{ github.sha }}
-          path: workspace/OmniMind/app/build/outputs/apk/debug/*.apk
+          name: OmniMind-validation-${{ github.sha }}
+          path: |
+            workspace/OmniMind/app/build/outputs/apk/debug/*.apk
+            workspace/OmniMind/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
 
