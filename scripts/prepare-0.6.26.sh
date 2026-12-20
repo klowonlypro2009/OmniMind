@@ -23,8 +23,8 @@ grep -Fq 'versionCode = 32' "$GRADLE_FILE"
 grep -Fq 'versionName = "0.6.26"' "$GRADLE_FILE"
 grep -Fq 'private static final int DATABASE_VERSION = 5;' "$DB_FILE"
 grep -Fq 'CREATE TABLE IF NOT EXISTS goals' "$DB_FILE"
-grep -Fq 'Your mind, organized.' "$MAIN_FILE" && exit 1 || true
-grep -Fq 'Browse folders' "$MAIN_FILE" && exit 1 || true
+if grep -Fq 'Your mind, organized.' "$MAIN_FILE"; then echo 'Obsolete Home hero remains' >&2; exit 1; fi
+if grep -Fq 'Browse folders' "$MAIN_FILE"; then echo 'Duplicate Browse folders Home action remains' >&2; exit 1; fi
 grep -Fq '＋ New' "$MAIN_FILE"
 grep -Fq 'homeFocusContainer = null;' "$MAIN_FILE"
 grep -Fq 'int limit = Math.min(2, recent.size());' "$MAIN_FILE"
