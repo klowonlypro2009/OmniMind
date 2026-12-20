@@ -39,7 +39,13 @@ public final class AutoMemoryCaptureEngine {
             "party", "sexual", "sexually", "orientation", "password", "passcode", "pin",
             "bank", "banking", "account", "credit", "debt", "salary", "income", "ssn",
             "address", "phone", "email", "location", "live in", "home address", "born",
-            "birthday", "age", "minor", "crime", "criminal", "arrested", "lawsuit"
+            "birthday", "age", "minor", "crime", "criminal", "arrest", "arrested",
+            "lawsuit", "gay", "lesbian", "bisexual", "transgender", "heterosexual",
+            "homosexual", "sexuality", "dating", "girlfriend", "boyfriend",
+            "race", "racial", "ethnicity", "ethnic", "indigenous", "immigration",
+            "refugee", "election", "candidate", "campaign", "democrat", "republican",
+            "socialist", "communist", "conservative", "liberal", "leftist", "right wing",
+            "trade union", "union member"
     ));
 
     private AutoMemoryCaptureEngine() { }
