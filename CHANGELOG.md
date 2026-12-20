@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.14 — Conservative automatic memory capture
+
+- Automatically saves a narrow set of durable first-person statements: preferences, interests, learning focus, goals, and project work.
+- Uses deterministic on-device rules; it does not ask a cloud model to infer personal facts.
+- Rejects questions, short fragments, temporary remarks, and a broad set of sensitive topics including health, location, finances/credentials, religion, political views, sexual orientation, and substance use.
+- Deduplicates against all memory categories. A longer restatement updates the existing row while preserving its title, category, tags, and pinned state.
+- Keeps SQLite database version 3; no table migration or destructive data operation is introduced.
+- Automatic capture is currently connected to the Ask input. Persistent multi-turn chat and conversation history are not included in this release yet.
+
 ## 0.6.13 — Stable memory browsing and richer personal understanding
 
 - Stop filtering the memory list on every typed character. Add a separate explicit Search action beside Ask OmniMind.
