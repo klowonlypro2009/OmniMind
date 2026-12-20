@@ -2,9 +2,19 @@
 
 OmniMind is a local-first Android personal memory assistant. Memories remain in the app's private SQLite database, and the optional Qwen3-0.6B model runs on-device after it is imported.
 
+## Complete Home, Settings, storage, and updater redesign in 0.6.16
+
+- Rework Home around thought capture, a focused "Ask your mind" area, concise answer space, and a small memory-library summary rather than a full memory list.
+- Add a clearer three-destination navigation: **Home**, **Memories**, and **Settings**. The overflow menu now provides direct access to memory storage, backups, local AI, and update controls.
+- Add a Storage panel that shows the actual app-private SQLite path, database and WAL/SHM sizes, memory count, and connection count, with copy-path, backup, and restore actions.
+- Keep the canonical database at databases/omnimind.db inside OmniMind's private app storage. It is not a file in Downloads and is not normally visible to other file managers. Use the in-app backup action to export a portable copy.
+- Automatically check the GitHub Releases feed at startup when enabled, download verified updates over Wi-Fi by default, and offer an explicit mobile-data option. Resume downloads completed while OmniMind was closed.
+- Hand the verified APK to Android's PackageInstaller and handle its confirmation/result callbacks. Android still requires the user to approve ordinary app installation; OmniMind cannot silently replace itself.
+- Preserve SQLite database version 3, all saved memories and connections, the application ID, model files, and the existing release signing certificate.
+
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.15 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.15.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.16 build applies the stability fixes and then replays the conversational-memory improvement from 0.6.12 through `scripts/prepare-0.6.16.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -62,7 +72,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.15`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.16`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
