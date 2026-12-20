@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.25 — Personal knowledge workspace
+
+- Rework Home around Ask, memory capture, folder browsing, current goal focus, and compact recent memories.
+- Use a dedicated compact folder-memory card on Home while preserving the full Library memory card and reader transition.
+- Hide Personal-folder content and common private-looking identifiers, contact details, and profile fields from Home previews.
+- Rework Library into Folders and Goals sections. Show folder counts and update dates on separate lines; use wrap-content rows so metadata is not clipped.
+- Add persistent goals, milestone tracking, progress, next actions, target dates, statuses, and links to saved memories.
+- Display active or paused goal focus on Home and allow goal search across details and milestone titles.
+- Extend backups with folder colors/icons, goals, milestones, and goal-memory links. Keep old v1 backups importable and merge without overwriting existing local memories or folder customizations.
+- Add SQLite version 5 through an additive migration. Preserve existing memory rows, folders, connections, package ID, signing certificate, model files, and updater. No new dependencies.
+- Bump version to 0.6.25 / version code 31.
+
 ## 0.6.24 — Home screen polish
 
 - Tighten Home spacing and hierarchy to give the Ask area, capture actions, and recent memories a better fit on a phone screen.
