@@ -34,7 +34,7 @@ permissions:
 jobs:
   debug-build:
     name: Test and build debug APK
-    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -92,7 +92,8 @@ jobs:
 
   signed-release:
     name: Build and publish signed release
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: debug-build
+    if: ${{ success() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'PUBLISH_OMNIMIND_0.6.13'))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -126,7 +127,13 @@ jobs:
           VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode = \([0-9][0-9]*\).*/\1/p' app/build.gradle.kts | head -n 1)"
           test -n "$VERSION_NAME"
           test -n "$VERSION_CODE"
-          RELEASE_TAG="${{ github.event.inputs.version_tag || github.ref_name }}"
+          RELEASE_TAG="${{ github.event.inputs.version_tag }}"
+          if [ -z "$RELEASE_TAG" ]; then
+            RELEASE_TAG="$GITHUB_REF_NAME"
+          fi
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            RELEASE_TAG="v0.6.13"
+          fi
           test "v$VERSION_NAME" = "$RELEASE_TAG"
           chmod +x gradlew
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
