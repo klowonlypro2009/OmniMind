@@ -236,7 +236,8 @@ public final class PersonalMemoryEngine {
         };
         for (String[] pair : replacements) {
             if (lower.startsWith(pair[0])) {
-                return pair[1] + value.substring(pair[0].length());
+                return Character.toUpperCase(pair[1].charAt(0)) +
+                        pair[1].substring(1) + value.substring(pair[0].length());
             }
         }
         if (lower.startsWith("my ")) return "Your " + value.substring(3);
