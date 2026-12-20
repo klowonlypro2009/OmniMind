@@ -36,7 +36,7 @@ grep -q '"proguard-rules.pro"' "$GRADLE_FILE" || {
   exit 1
 }
 
-if ! grep -Fqx "$JNI_KEEP_RULE" "$PROGUARD_FILE"; then
+if ! grep -Fqx -- "$JNI_KEEP_RULE" "$PROGUARD_FILE"; then
   cat >> "$PROGUARD_FILE" <<'RULES'
 
 # LiteRT-LM resolves these SDK classes and callback members by name through JNI.
@@ -68,7 +68,7 @@ sed -i '/## What.s new in 0.6.10/a\\n- Keeps LiteRT-LM JNI classes and callback 
 
 grep -q 'versionCode = 16' "$GRADLE_FILE"
 grep -q 'versionName = "0.6.10"' "$GRADLE_FILE"
-grep -Fq "$JNI_KEEP_RULE" "$PROGUARD_FILE"
+grep -Fq -- "$JNI_KEEP_RULE" "$PROGUARD_FILE"
 if grep -q 'Backend.GPU()' "$RUNTIME_TARGET"; then
   echo "GPU backend is still present in the prepared runtime" >&2
   exit 1
