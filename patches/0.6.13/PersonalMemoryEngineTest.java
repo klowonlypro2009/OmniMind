@@ -67,6 +67,8 @@ public class PersonalMemoryEngineTest {
         assertTrue(PersonalMemoryEngine.isProfileQuestion("Tell me about myself"));
         assertTrue(IntelligenceEngine.isMemoryQuestion("What do you know about me?"));
         assertTrue(IntelligenceEngine.isMemoryQuestion("What am I working on?"));
+        assertTrue(PersonalMemoryEngine.shouldRecallPersonalContext("What am I working on?"));
+        assertTrue(PersonalMemoryEngine.shouldRecallPersonalContext("What are my goals?"));
         assertTrue(PersonalMemoryEngine.enrich("BASE", "What do you know about me?",
                 Collections.emptyList(), Collections.emptyList(), Collections.emptyList()).equals("BASE"));
     }
