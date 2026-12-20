@@ -13,6 +13,8 @@ cp "$REPO_DIR/patches/0.6.15/PersonalMemoryEngine.java" \
   "$PROJECT_DIR/app/src/main/java/com/omnimind/app/PersonalMemoryEngine.java"
 cp "$REPO_DIR/patches/0.6.15/PersonalProfileAnswerTest.java" \
   "$PROJECT_DIR/app/src/test/java/com/omnimind/app/PersonalProfileAnswerTest.java"
+cp "$REPO_DIR/patches/0.6.15/PersonalMemoryEngineTest.java" \
+  "$PROJECT_DIR/app/src/test/java/com/omnimind/app/PersonalMemoryEngineTest.java"
 
 python3 - "$PROJECT_DIR" <<'PY'
 from pathlib import Path
