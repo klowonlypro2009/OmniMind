@@ -13,6 +13,9 @@ trap 'rm -f "$TEMP_PATCH"' EXIT
 bash "$REPO_DIR/scripts/prepare-0.6.21.sh" "$PROJECT_DIR"
 base64 --decode "$PATCH_B64" | gzip --decompress > "$TEMP_PATCH"
 (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+FIX_PATCH="$REPO_DIR/patches/0.6.22/layout-fix.patch"
+[[ -s "$FIX_PATCH" ]] || { echo "Missing layout fix: $FIX_PATCH" >&2; exit 1; }
+(cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$FIX_PATCH")
 
 GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
 DATABASE_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
@@ -34,5 +37,6 @@ grep -Fq 'private void showMoveSelectedDialog()' "$MAIN_FILE"
 grep -Fq 'private void confirmDeleteSelected()' "$MAIN_FILE"
 grep -Fq 'R.id.memory_selected' "$MAIN_FILE"
 grep -Fq 'android:id="@+id/memory_file_icon"' "$CARD_LAYOUT"
+test "$(sed -n '/@+id\/memory_selected/,/\/TextView/p' "$CARD_LAYOUT" | grep -c 'android:background=')" -eq 1
 
 echo "Prepared OmniMind 0.6.22: persistent folders, document-style cards, sort, selection, move/pin/delete, and reader timestamps."
