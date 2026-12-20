@@ -1,0 +1,281 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_DIR="\${1:?Usage: prepare-0.6.15.sh <extracted-project-dir>}"
+SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+bash "$REPO_DIR/scripts/prepare-0.6.14.sh" "$PROJECT_DIR"
+
+mkdir -p "$PROJECT_DIR/app/src/main/java/com/omnimind/app"
+mkdir -p "$PROJECT_DIR/app/src/test/java/com/omnimind/app"
+cp "$REPO_DIR/patches/0.6.15/PersonalMemoryEngine.java" \
+  "$PROJECT_DIR/app/src/main/java/com/omnimind/app/PersonalMemoryEngine.java"
+cp "$REPO_DIR/patches/0.6.15/PersonalProfileAnswerTest.java" \
+  "$PROJECT_DIR/app/src/test/java/com/omnimind/app/PersonalProfileAnswerTest.java"
+
+python3 - "$PROJECT_DIR" <<'PY'
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+
+def replace_once(path, old, new):
+    value = path.read_text(encoding="utf-8")
+    count = value.count(old)
+    if count != 1:
+        raise SystemExit(f"Expected exactly one patch anchor in {path}; found {count}")
+    path.write_text(value.replace(old, new, 1), encoding="utf-8")
+
+main = root / "app/src/main/java/com/omnimind/app/MainActivity.java"
+
+main_text = main.read_text(encoding="utf-8")
+if "import android.widget.FrameLayout;" not in main_text:
+    replace_once(main, "import android.widget.EditText;", "import android.widget.EditText;\nimport android.widget.FrameLayout;")
+
+replace_once(main,
+'''    private String activeMemoryListQuery = "";''',
+'''    private String activeMemoryListQuery = "";
+    private ScrollView homeScroll;
+    private ScrollView memoriesScroll;
+    private MaterialButton homeNavButton;
+    private MaterialButton memoriesNavButton;''')
+
+replace_once(main,
+'''        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(22), dp(20), dp(22), dp(32));
+        scroll.addView(page);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, -1));''',
+'''        FrameLayout contentFrame = new FrameLayout(this);
+        root.addView(contentFrame, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        homeScroll = new ScrollView(this);
+        homeScroll.setFillViewport(true);
+        homeScroll.setClipToPadding(false);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(22), dp(20), dp(22), dp(32));
+        homeScroll.addView(page);
+        contentFrame.addView(homeScroll, new FrameLayout.LayoutParams(-1, -1));
+
+        memoriesScroll = new ScrollView(this);
+        memoriesScroll.setFillViewport(true);
+        memoriesScroll.setClipToPadding(false);
+        LinearLayout memoriesPage = new LinearLayout(this);
+        memoriesPage.setOrientation(LinearLayout.VERTICAL);
+        memoriesPage.setPadding(dp(22), dp(20), dp(22), dp(32));
+        memoriesScroll.addView(memoriesPage);
+        contentFrame.addView(memoriesScroll, new FrameLayout.LayoutParams(-1, -1));
+        memoriesScroll.setVisibility(View.GONE);''')
+
+replace_once(main,
+'''        page.addView(askAnswerCard, answerCardLp);
+
+        categoryGroup = new ChipGroup(this);''',
+'''        page.addView(askAnswerCard, answerCardLp);
+
+        TextView memoriesHeading = text("Your memories", 26, TEXT, true);
+        memoriesPage.addView(memoriesHeading);
+        TextView memoriesDescription = text("Browse, search, and organize what OmniMind has kept.", 14, MUTED, false);
+        LinearLayout.LayoutParams memoriesDescriptionLp = params(-1, -2);
+        memoriesDescriptionLp.topMargin = dp(5);
+        memoriesPage.addView(memoriesDescription, memoriesDescriptionLp);
+
+        categoryGroup = new ChipGroup(this);''')
+
+replace_once(main, "        page.addView(filterScroll, filterLp);", "        memoriesPage.addView(filterScroll, filterLp);")
+replace_once(main, "        page.addView(scopeScroll, scopeLp);", "        memoriesPage.addView(scopeScroll, scopeLp);")
+replace_once(main, "        page.addView(section, sectionLp);", "        memoriesPage.addView(section, sectionLp);")
+replace_once(main, "        page.addView(memoryContainer, listLp);", "        memoriesPage.addView(memoryContainer, listLp);")
+
+replace_once(main,
+'''        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {''',
+'''        LinearLayout bottomNav = new LinearLayout(this);
+        bottomNav.setOrientation(LinearLayout.HORIZONTAL);
+        bottomNav.setGravity(Gravity.CENTER);
+        bottomNav.setPadding(dp(10), dp(4), dp(10), dp(4));
+        homeNavButton = createPageNavigationButton("Home");
+        memoriesNavButton = createPageNavigationButton("Memories");
+        bottomNav.addView(homeNavButton, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        LinearLayout.LayoutParams memoriesNavLp = new LinearLayout.LayoutParams(0, dp(48), 1f);
+        memoriesNavLp.leftMargin = dp(8);
+        bottomNav.addView(memoriesNavButton, memoriesNavLp);
+        root.addView(bottomNav, params(-1, dp(58)));
+        homeNavButton.setOnClickListener(v -> showHomePage());
+        memoriesNavButton.setOnClickListener(v -> showMemoriesPage());
+        updatePageNavigationStyle(true);
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {''')
+
+replace_once(main,
+'''        renderMemories();
+        if (searchMemoriesButton != null) {
+            searchMemoriesButton.setText(activeMemoryListQuery.isEmpty() ? "Search" : "Search again");
+        }''',
+'''        renderMemories();
+        if (searchMemoriesButton != null) {
+            searchMemoriesButton.setText(activeMemoryListQuery.isEmpty() ? "Search" : "Search again");
+        }
+        showMemoriesPage();''')
+
+replace_once(main,
+'''                                    if (success) {
+                                        StringBuilder response = new StringBuilder(cleanAssistantText(message));
+                                        response.append("\\n\\nBased on these saved memories:");
+                                        for (IntelligenceEngine.Evidence evidence : result.evidence) {
+                                            response.append("\\n• ").append(evidence.memory.title);
+                                        }
+                                        askAnswerText.setText(response.toString());''',
+'''                                    if (success) {
+                                        String answer = cleanAssistantText(message);
+                                        boolean profileQuestion = PersonalMemoryEngine.isProfileQuestion(question);
+                                        if (profileQuestion && PersonalMemoryEngine.hasProfileVoiceLeak(answer)) {
+                                            answer = PersonalMemoryEngine.buildProfileFallback(memories);
+                                        }
+                                        StringBuilder response = new StringBuilder(answer);
+                                        if (!profileQuestion) {
+                                            response.append("\\n\\nBased on these saved memories:");
+                                            for (IntelligenceEngine.Evidence evidence : result.evidence) {
+                                                response.append("\\n• ").append(evidence.memory.title);
+                                            }
+                                        }
+                                        askAnswerText.setText(response.toString());''')
+
+replace_once(main,
+'''                    if (!modelFile.isFile()) {
+                        askAnswerText.setText(result.answer +
+                                "\\n\\nInstall a local AI model from the top-right menu to generate a natural-language answer offline.");''',
+'''                    if (!modelFile.isFile()) {
+                        String fallback = PersonalMemoryEngine.isProfileQuestion(question)
+                                ? PersonalMemoryEngine.buildProfileFallback(memories) : result.answer;
+                        askAnswerText.setText(fallback +
+                                "\\n\\nInstall a local AI model from the top-right menu to generate a natural-language answer offline.");''')
+
+replace_once(main,
+'''    private static final int REQUEST_INSTALL_PERMISSION = 7304;''',
+'''    private static final int REQUEST_INSTALL_PERMISSION = 7304;
+    private static final int REQUEST_INSTALL_RESULT = 7305;''')
+
+replace_once(main,
+'''        if (requestCode == REQUEST_INSTALL_PERMISSION) {
+            if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) {
+                installVerifiedUpdateIfAllowed();
+            } else {
+                Toast.makeText(this, "Installation permission wasn't granted. The verified APK remains downloaded.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;''',
+'''        if (requestCode == REQUEST_INSTALL_PERMISSION) {
+            if (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls()) {
+                installVerifiedUpdateIfAllowed();
+            } else {
+                Toast.makeText(this, "Installation permission wasn't granted. The verified APK remains downloaded.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (requestCode == REQUEST_INSTALL_RESULT) {
+            if (resultCode == RESULT_OK) {
+                Toast.makeText(this, "Update installed. Opening OmniMind…", Toast.LENGTH_SHORT).show();
+                Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
+                if (launch != null) {
+                    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(launch);
+                }
+            } else {
+                Toast.makeText(this, "Update installation was cancelled or did not complete.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) return;''')
+
+replace_once(main,
+'''        Intent install = new Intent(Intent.ACTION_VIEW);
+        install.setDataAndType(pendingInstallUri, "application/vnd.android.package-archive");
+        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(install);''',
+'''        Intent install = new Intent(Intent.ACTION_INSTALL_PACKAGE);
+        install.setData(pendingInstallUri);
+        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        install.putExtra(Intent.EXTRA_RETURN_RESULT, true);
+        startActivityForResult(install, REQUEST_INSTALL_RESULT);''')
+
+replace_once(main,
+'''    private void warmUpLocalAiModel() {''',
+'''    private MaterialButton createPageNavigationButton(String label) {
+        MaterialButton button = new MaterialButton(this);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextSize(14);
+        button.setCornerRadius(dp(14));
+        button.setInsetTop(0);
+        button.setInsetBottom(0);
+        return button;
+    }
+
+    private void updatePageNavigationStyle(boolean homeSelected) {
+        if (homeNavButton != null) {
+            homeNavButton.setTextColor(homeSelected ? INK : TEXT);
+            homeNavButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    homeSelected ? MINT : PANEL_RAISED));
+        }
+        if (memoriesNavButton != null) {
+            memoriesNavButton.setTextColor(homeSelected ? TEXT : INK);
+            memoriesNavButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    homeSelected ? PANEL_RAISED : MINT));
+        }
+    }
+
+    private void showHomePage() {
+        if (homeScroll == null || memoriesScroll == null) return;
+        memoriesScroll.setVisibility(View.GONE);
+        homeScroll.setVisibility(View.VISIBLE);
+        updatePageNavigationStyle(true);
+    }
+
+    private void showMemoriesPage() {
+        if (homeScroll == null || memoriesScroll == null) return;
+        homeScroll.setVisibility(View.GONE);
+        memoriesScroll.setVisibility(View.VISIBLE);
+        updatePageNavigationStyle(false);
+        renderMemories();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (memoriesScroll != null && memoriesScroll.getVisibility() == View.VISIBLE) {
+            showHomePage();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    private void warmUpLocalAiModel() {''')
+
+gradle = root / "app/build.gradle.kts"
+value = gradle.read_text(encoding="utf-8")
+if 'versionCode = 20' not in value or 'versionName = "0.6.14"' not in value:
+    raise SystemExit("Unexpected app version anchor; refusing to change version.")
+value = value.replace('versionCode = 20', 'versionCode = 21', 1)
+value = value.replace('versionName = "0.6.14"', 'versionName = "0.6.15"', 1)
+gradle.write_text(value, encoding="utf-8")
+
+current = main.read_text(encoding="utf-8")
+checks = [
+    ("dedicated memories page", "memoriesScroll = new ScrollView(this);" in current),
+    ("bottom navigation", "showMemoriesPage()" in current),
+    ("profile evidence fallback", "buildProfileFallback(memories)" in current),
+    ("installer result flow", "Intent.ACTION_INSTALL_PACKAGE" in current),
+    ("version code", 'versionCode = 21' in value),
+    ("version name", 'versionName = "0.6.15"' in value),
+]
+failed = [name for name, ok in checks if not ok]
+if failed:
+    raise SystemExit("Preparation validation failed: " + ", ".join(failed))
+print("Prepared OmniMind 0.6.15: filtered profile answers, separate Memories page, and installer return flow.")
+PY
