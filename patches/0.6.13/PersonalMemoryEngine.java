@@ -42,7 +42,9 @@ public final class PersonalMemoryEngine {
         return q.contains("what do you know about me") || q.contains("tell me about myself") ||
                 q.contains("describe me") || q.contains("my profile") || q.contains("my personality") ||
                 q.contains("my interests") || q.contains("my strengths") || q.contains("what am i like") ||
-                q.contains("who am i");
+                q.contains("who am i") || q.contains("what am i working on") ||
+                q.contains("what am i learning") || q.contains("how am i progressing") ||
+                q.contains("what have i improved");
     }
 
     public static String enrich(String basePacket, String question,
