@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.13 — Stable memory browsing and richer personal understanding
+
+- Stop filtering the memory list on every typed character. Add a separate explicit Search action beside Ask OmniMind.
+- Build a local five-layer personal-memory map covering stable profile context, goals, events, relationships, and learning/development.
+- Include user-connected and automatically related memories in AI context without changing the SQLite schema.
+- Route broad personal-profile questions through the on-device model.
+- Improve conversational instructions so replies synthesize saved evidence, answer directly, and use clearer explanations for complex questions.
+- Increase the bounded prompt window while keeping the output budget moderate.
+
+
 ## 0.6.12 — Conversational memory answers
 
 - Route recent-memory questions through the on-device AI instead of returning the deterministic retrieval template whenever a model is installed.
