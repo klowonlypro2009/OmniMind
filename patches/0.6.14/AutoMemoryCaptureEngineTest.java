@@ -61,6 +61,9 @@ public class AutoMemoryCaptureEngineTest {
         assertNull(AutoMemoryCaptureEngine.extract("I have anxiety and take medication every day."));
         assertNull(AutoMemoryCaptureEngine.extract("I live in Zamboanga City and study mathematics."));
         assertNull(AutoMemoryCaptureEngine.extract("I prefer using password 123456 for this account."));
+        assertNull(AutoMemoryCaptureEngine.extract("I am interested in dating boys and girls."));
+        assertNull(AutoMemoryCaptureEngine.extract("I prefer the conservative political party."));
+        assertNull(AutoMemoryCaptureEngine.extract("I am proud of my ethnic background."));
     }
 
     @Test
