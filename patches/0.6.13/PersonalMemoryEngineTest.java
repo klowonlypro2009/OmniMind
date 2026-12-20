@@ -29,7 +29,7 @@ public class PersonalMemoryEngineTest {
         MemoryDatabase.Memory goal = memory(2, "Goal",
                 "I want to improve my algebra problem solving.", "Projects", "math", 20);
         MemoryDatabase.Memory event = memory(3, "Started learning",
-                "I returned to studying after a break.", "Notes", "study", 30);
+                "I started at a new school after changing my schedule last year.", "Notes", "study", 30);
         MemoryDatabase.Memory growth = memory(4, "Learning",
                 "I practice mental math to improve speed.", "Learning", "math", 40);
 
