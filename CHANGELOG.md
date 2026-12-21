@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.6.28 — Obsidian Telemetry
+
+- Introduce the void/carbon/slate/chalk palette with acid-lime interaction signals and technical typography.
+- Add native Java Canvas primitives: chamfered hardware surfaces, a reduced-motion-aware motion engine, a live neural waveform, segmented radial goal gauge, and SQLite/WAL/SHM storage breakdown.
+- Rework Home with the Neural Deck Ask waveform, asymmetric NEW MEMORY / VAULT rail, goal focus telemetry, and up to three privacy-filtered recent memory index plates.
+- Rework the detached bottom command dock with a compact active-state beacon treatment and scroll-aware tuck/return behavior.
+- Add the animated GitHub release-check scanner and Qwen3-0.6B readiness waveform to Settings.
+- Refine the full-screen memory dossier with a chamfered dark reading surface and monospaced created/edited telemetry.
+- Restyle folder cartridges, command filters, memory index plates, goal mission surfaces, editor sheets, and System Console sections.
+- Add an animated More Options accordion while preserving the existing compact editor fields and data behavior.
+- Preserve the single-activity architecture, package ID, SQLite v5 schema, memories, folders, goals, milestones, linked records, v1/v2 backup and restore, local Qwen model files, AI/recall engines, updater, and existing signing identity.
+- Use only Java and native Android Views/Canvas; no new Gradle dependencies.
+
+## 0.6.28 — Obsidian Telemetry
+
+- Introduce the void/carbon/slate/chalk palette with acid-lime interaction signals and technical typography.
+- Add native Java Canvas primitives: chamfered hardware surfaces, a reduced-motion-aware motion engine, a live neural waveform, and segmented radial telemetry gauge.
+- Rework Home with the Neural Deck Ask waveform, asymmetric NEW MEMORY / VAULT rail, goal focus region, and privacy-filtered recent memory index plates.
+- Rework the detached bottom command dock with a compact active-state beacon treatment.
+- Re-skin memory and goal surfaces, selection controls, editor sheets, and System Console sections using the instrument visual language.
+- Preserve the single-activity architecture, package ID, SQLite v5 schema, memories, folders, goals, milestones, linked records, v1/v2 backup and restore, local Qwen model files, AI/recall engines, updater, and existing signing identity.
+- Use only Java and native Android Views/Canvas; no new Gradle dependencies.
+
 ## 0.6.27 — Compact capture and editor experience
 
 - Refine the memory creation and editing sheets into a compact, responsive bottom-sheet experience.
