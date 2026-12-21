@@ -1,5 +1,14 @@
 # OmniMind
 
+## Next build: 0.6.30 — keyboard-safe chat and smarter memory editing
+
+- Keep the Home composer above the Android keyboard with explicit edge-to-edge IME insets; hide the bottom navigation dock while typing so the input and draft stay visible.
+- Make folder editing discoverable with a visible Edit action and long-press menu. Rename folders from chat with `Rename folder "School" to "Learning"`; contained memories stay with the folder.
+- Ask OmniMind to read a saved memory and suggest a more descriptive title with `Rename memory "Untitled note" based on its content`. Review and confirm before the title changes; saved content stays unchanged.
+- Proofread new memories with the on-device model before saving. Suggest a title and correct only clear spelling, punctuation, capitalization, and grammar issues while preserving facts, names, dates, language, and meaning. Review the corrected version or save the original.
+- Add a visible “Check spelling & suggest title” action in the memory editor, plus stronger task-following instructions so the assistant does the requested brainstorming, comparison, planning, study, and writing instead of returning a generic list of capabilities.
+- Keeps Java/native Android Views, package ID, signing identity, SQLite v5, backups, folders, goals, local model, and updater. No new dependencies or database migration. Requires the optional local AI model for proofreading and content-based title suggestions.
+
 ## Current release: 0.6.29 — AI-first Home and Vault control
 
 - Home becomes a focused AI conversation surface rather than a dashboard. Goals, recent memories, and other utilities stay out of the default screen and remain available through the Library or Tools menu.
@@ -198,4 +207,4 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 
 ## Current release
 
-OmniMind v0.6.28 — Obsidian Telemetry (versionCode 34). See the [GitHub release](https://github.com/klowonlypro2009/OmniMind/releases/tag/v0.6.28) for the signed APK and prepared source archive.
+OmniMind v0.6.29 — AI-first Home and Vault control (versionCode 35). See the [GitHub release](https://github.com/klowonlypro2009/OmniMind/releases/tag/v0.6.29) for the signed APK and prepared source archive.
