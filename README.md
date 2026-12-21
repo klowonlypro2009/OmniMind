@@ -1,6 +1,6 @@
 # OmniMind
 
-## Next build: 0.6.29 — AI-first Home and Vault control
+## Current release: 0.6.29 — AI-first Home and Vault control
 
 - Home becomes a focused AI conversation surface rather than a dashboard. Goals, recent memories, and other utilities stay out of the default screen and remain available through the Library or Tools menu.
 - Quick prompts include Recall, Explore, Plan, Study, Reflect, Write, and Ideas. Additional tools provide daily reflection, study coaching, brainstorming, Vault search, and local model management.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.29 — AI-first Home and conversational Vault controls (unreleased)
+## 0.6.29 — AI-first Home and conversational Vault controls (released 2026-12-21)
 
 - Replace the Home dashboard with a focused AI conversation workspace; keep recent memories, goals, and other utilities out of the default Home surface.
 - Add quick prompts for recall, exploration, planning, study coaching, reflection, writing, and brainstorming, plus an on-demand tools menu.
