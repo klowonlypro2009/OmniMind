@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.30 — Keyboard-safe chat and smarter memory editing (unreleased)
+## 0.6.30 — Keyboard-safe chat and smarter memory editing (released 2026-12-21)
 
 - Handle Android edge-to-edge keyboard insets explicitly. Lift the Home composer above the IME, hide the bottom dock while the user types, and keep the current conversation scrolled into view.
 - Make folder rename easier to find in Library with a visible Edit action and a long-press menu; add a confirmation-based chat command to rename an existing folder without losing its memories.
