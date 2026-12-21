@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PROJECT_DIR="${1:?Usage: prepare-0.6.29.sh <extracted-project-dir>}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+PATCH_B64="$REPO_DIR/patches/0.6.29/obsidian-ai-chat-vault.patch.gz.b64"
+TEMP_PATCH="$(mktemp)"
+trap 'rm -f "$TEMP_PATCH"' EXIT
+[[ -s "$PATCH_B64" ]] || { echo "Missing AI-first Home and Vault patch: $PATCH_B64" >&2; exit 1; }
+bash "$REPO_DIR/scripts/prepare-0.6.28.sh" "$PROJECT_DIR"
+base64 --decode "$PATCH_B64" | gzip --decompress > "$TEMP_PATCH"
+(cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
+MAIN_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
+DB_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
+MANIFEST_FILE="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
+sed -i 's/versionCode = 34/versionCode = 35/' "$GRADLE_FILE"
+sed -i 's/versionName = "0.6.28"/versionName = "0.6.29"/' "$GRADLE_FILE"
+grep -Fq 'applicationId = "com.omnimind.app"' "$GRADLE_FILE"
+grep -Fq 'versionCode = 35' "$GRADLE_FILE"
+grep -Fq 'versionName = "0.6.29"' "$GRADLE_FILE"
+grep -Fq 'private static final int DATABASE_VERSION = 5;' "$DB_FILE"
+grep -Fq 'class VaultCommandEngine' "$PROJECT_DIR/app/src/main/java/com/omnimind/app/VaultCommandEngine.java"
+grep -Fq 'VaultCommandEngine.parse(question)' "$MAIN_FILE"
+grep -Fq 'showVaultCommandConfirmation' "$MAIN_FILE"
+grep -Fq 'Think out loud.' "$MAIN_FILE"
+grep -Fq 'Daily reflection' "$MAIN_FILE"
+grep -Fq 'Study coach' "$MAIN_FILE"
+grep -Fq 'windowSoftInputMode="adjustResize"' "$MANIFEST_FILE"
+grep -Fq 'HomePreviewPolicy.shouldHide' "$MAIN_FILE"
+grep -Fq 'generateMemoryWithModelStreaming' "$MAIN_FILE"
+grep -Fq 'confirmCreateBackup' "$MAIN_FILE"
+echo "Prepared OmniMind 0.6.29: AI-first Home, responsive Library controls, and confirmed AI-to-Vault commands; SQLite v5 preserved."

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.29 — AI-first Home and conversational Vault controls (unreleased)
+
+- Replace the Home dashboard with a focused AI conversation workspace; keep recent memories, goals, and other utilities out of the default Home surface.
+- Add quick prompts for recall, exploration, planning, study coaching, reflection, writing, and brainstorming, plus an on-demand tools menu.
+- Add bounded in-memory conversation continuity for the local AI; conversation text is not added to the SQLite memory database.
+- Add explicit chat commands to create memories, replace memory content, rename memories, move memories to existing folders, and pin or unpin entries.
+- Parse Vault commands locally with deterministic rules; resolve exact memory titles and show a review/confirmation dialog before any write. Chat cannot delete memories.
+- Fix narrow-screen Library wrapping by separating the Memories heading from its controls, giving sort/layout actions flexible width, and allowing bulk actions to scroll horizontally without splitting button labels.
+- Resize the Home composer with the on-screen keyboard and retain the existing package ID, signing key, SQLite database version 5, backup/restore formats, local model, and updater.
+- Use Java and native Android Views only; no new dependencies or database migration.
+
+# Changelog
+
 ## 0.6.28 — Obsidian Telemetry
 
 - Introduce the void/carbon/slate/chalk palette with acid-lime interaction signals and technical typography.
