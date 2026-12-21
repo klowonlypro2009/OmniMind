@@ -113,7 +113,7 @@ The layout uses an 8dp spacing grid, three corner radii (4/10/18dp), and two ele
 
 ## Current source
 
-The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.26 build chains the 0.6.25 personal knowledge workspace preparation and applies the calm Home update through `scripts/prepare-0.6.26.sh`. GitHub Actions builds a signed APK and the exact prepared source ZIP.
+The repository keeps `OmniMind-0.6.8-source.zip` as the reviewed base project. The 0.6.29 build chains the 0.6.28 Obsidian Telemetry preparation and applies the AI-first Home, responsive Library, and chat-to-Vault patch through `scripts/prepare-0.6.29.sh`. GitHub Actions tests and builds the prepared Android project; the signed release is published only after the matching version is approved and the signing certificate is verified.
 
 ## Personal memory and response improvements in 0.6.15
 
@@ -156,7 +156,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## Build locally
 
 1. Extract `OmniMind-0.6.8-source.zip`.
-2. From a clone of this repository, run `bash scripts/prepare-0.6.26.sh <path-to-extracted-OmniMind>`.
+2. From a clone of this repository, run `bash scripts/prepare-0.6.29.sh <path-to-extracted-OmniMind>`.
 3. Open the prepared `OmniMind/` folder in Android Studio or Code On The Go, use JDK 17, and allow Gradle sync to complete.
 4. Run `./gradlew testDebugUnitTest assembleDebug assembleRelease`.
 
@@ -171,7 +171,7 @@ The personal-memory map is derived from your existing saved entries. It does not
 ## CI and production releases
 
 - Pushes to `main` run unit tests and build debug plus minified release APKs.
-- The signed release job runs on a matching version tag (such as `v0.6.22`) or a manual workflow dispatch.
+- The signed release job runs on a matching version tag (such as `v0.6.29`) or a manual workflow dispatch.
 - The release workflow requires Actions secrets named `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
 - **The keystore must be the exact same signing key that signed the currently installed OmniMind app.** Android rejects an update signed by a different certificate. Do not generate a replacement key for an in-place update.
 - Keep the keystore private. Never commit it to this public repository.
