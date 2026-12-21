@@ -185,3 +185,8 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 - Do not commit local databases, backups, model files, signing material, passwords, or API tokens.
 - The repository is public; do not put private user data into issues, commits, or test fixtures.
 - OmniMind backup exports are not encrypted; keep them private.
+
+
+## Current release
+
+OmniMind v0.6.28 — Obsidian Telemetry (versionCode 34). See the [GitHub release](https://github.com/klowonlypro2009/OmniMind/releases/tag/v0.6.28) for the signed APK and prepared source archive.
