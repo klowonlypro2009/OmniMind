@@ -45,6 +45,11 @@ if [[ -s "$AI_B64" ]]; then
   base64 --decode "$AI_B64" | gzip --decompress > "$TEMP_PATCH"
   (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
 fi
+DOCK_B64="$REPO_DIR/patches/0.6.28/obsidian-dock-beacon.patch.gz.b64"
+if [[ -s "$DOCK_B64" ]]; then
+  base64 --decode "$DOCK_B64" | gzip --decompress > "$TEMP_PATCH"
+  (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+fi
 GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
 MAIN_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 DB_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
@@ -66,4 +71,5 @@ grep -Fq 'new ChamferCardDrawable(PANEL, LINE, dp(14), dp(1))' "$MAIN_FILE"
 grep -Fq 'CREATED //' "$MAIN_FILE"
 grep -Fq 'new UpdateScannerView(this)' "$MAIN_FILE"
 grep -Fq 'new NeuralPulseView(this)' "$MAIN_FILE"
+grep -Fq 'label.toUpperCase(Locale.ROOT)' "$MAIN_FILE"
 echo "Prepared OmniMind 0.6.28: Obsidian Telemetry native View layer; SQLite v5 and existing engines preserved."
