@@ -64,6 +64,12 @@ jobs:
             exit 1
           fi
           test -f workspace/OmniMind/app/build.gradle.kts
+          echo "=== SOURCE INVENTORY ==="
+          find workspace/OmniMind/app/src/main -type f | sort
+          echo "=== MAIN ACTIVITY SOURCE ==="
+          cat workspace/OmniMind/app/src/main/java/com/omnimind/app/MainActivity.java
+          echo "=== RESOURCE FILES ==="
+          find workspace/OmniMind/app/src/main/res -type f | sort
           chmod +x workspace/OmniMind/gradlew
 
       - name: Package complete prepared source for QA
