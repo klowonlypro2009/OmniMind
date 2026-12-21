@@ -3,6 +3,23 @@ set -euo pipefail
 PROJECT_DIR="${1:?Usage: prepare-0.6.28.sh <extracted-project-dir>}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-# Start from the verified v0.6.27 project; v0.6.28 feature patches are layered here.
+PATCH_B64="$REPO_DIR/patches/0.6.28/obsidian-telemetry.patch.gz.b64"
+TEMP_PATCH="$(mktemp)"
+trap 'rm -f "$TEMP_PATCH"' EXIT
+[[ -s "$PATCH_B64" ]] || { echo "Missing Obsidian Telemetry patch: $PATCH_B64" >&2; exit 1; }
 bash "$REPO_DIR/scripts/prepare-0.6.27.sh" "$PROJECT_DIR"
-echo "Prepared v0.6.28 diagnostic baseline; feature implementation patches pending."
+base64 --decode "$PATCH_B64" | gzip --decompress > "$TEMP_PATCH"
+(cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
+MAIN_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
+DB_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
+grep -Fq 'applicationId = "com.omnimind.app"' "$GRADLE_FILE"
+grep -Fq 'versionCode = 34' "$GRADLE_FILE"
+grep -Fq 'versionName = "0.6.28"' "$GRADLE_FILE"
+grep -Fq 'private static final int DATABASE_VERSION = 5;' "$DB_FILE"
+grep -Fq 'HomePreviewPolicy.shouldHide' "$MAIN_FILE"
+grep -Fq 'generateMemoryWithModelStreaming' "$MAIN_FILE"
+grep -Fq 'confirmCreateBackup' "$MAIN_FILE"
+grep -Fq 'ChamferCardDrawable' "$MAIN_FILE"
+grep -Fq 'neuralPulseView.setThinking(true)' "$MAIN_FILE"
+echo "Prepared OmniMind 0.6.28: Obsidian Telemetry native View layer; SQLite v5 and existing engines preserved."
