@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.27 — Compact capture and editor experience
+
+- Refine the memory creation and editing sheets into a compact, responsive bottom-sheet experience.
+- Keep title, thought, and category immediately visible; move tags and pinning into expandable More options.
+- Preserve existing tag and pin values when editing memories, and automatically expose advanced options when needed.
+- Adapt memory, folder, and goal editor dialogs to the available screen height and resize for the on-screen keyboard.
+- Preserve the calm Home foundation, existing SQLite data, folders, goals, linked memories, backup/restore, offline AI, model files, app identity, and signing identity.
+- No new dependencies. Version 0.6.27 / version code 33.
+
 ## 0.6.25 — Personal knowledge workspace
 
 - Rework Home around Ask, memory capture, folder browsing, current goal focus, and compact recent memories.
