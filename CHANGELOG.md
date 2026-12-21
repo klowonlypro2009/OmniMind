@@ -6,7 +6,7 @@
 - Add native Java Canvas primitives: chamfered hardware surfaces, a reduced-motion-aware motion engine, a live neural waveform, segmented radial goal gauge, and SQLite/WAL/SHM storage breakdown.
 - Rework Home with the Neural Deck Ask waveform, asymmetric NEW MEMORY / VAULT rail, goal focus telemetry, and up to three privacy-filtered recent memory index plates.
 - Rework the detached bottom command dock with a compact active-state beacon treatment and scroll-aware tuck/return behavior.
-- Add the animated GitHub release-check scanner to Settings.
+- Add the animated GitHub release-check scanner and Qwen3-0.6B readiness waveform to Settings.
 - Refine the full-screen memory dossier with a chamfered dark reading surface and monospaced created/edited telemetry.
 - Restyle folder cartridges, command filters, memory index plates, goal mission surfaces, editor sheets, and System Console sections.
 - Add an animated More Options accordion while preserving the existing compact editor fields and data behavior.
