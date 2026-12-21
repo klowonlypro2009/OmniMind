@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.28 — Obsidian Telemetry
+
+- Introduce the void/carbon/slate/chalk palette with acid-lime interaction signals and technical typography.
+- Add native Java Canvas primitives: chamfered hardware surfaces, a reduced-motion-aware motion engine, a live neural waveform, and segmented radial telemetry gauge.
+- Rework Home with the Neural Deck Ask waveform, asymmetric NEW MEMORY / VAULT rail, goal focus region, and privacy-filtered recent memory index plates.
+- Rework the detached bottom command dock with a compact active-state beacon treatment.
+- Re-skin memory and goal surfaces, selection controls, editor sheets, and System Console sections using the instrument visual language.
+- Preserve the single-activity architecture, package ID, SQLite v5 schema, memories, folders, goals, milestones, linked records, v1/v2 backup and restore, local Qwen model files, AI/recall engines, updater, and existing signing identity.
+- Use only Java and native Android Views/Canvas; no new Gradle dependencies.
+
 ## 0.6.27 — Compact capture and editor experience
 
 - Refine the memory creation and editing sheets into a compact, responsive bottom-sheet experience.
