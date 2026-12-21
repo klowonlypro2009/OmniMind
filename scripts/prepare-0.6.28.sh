@@ -10,6 +10,11 @@ trap 'rm -f "$TEMP_PATCH"' EXIT
 bash "$REPO_DIR/scripts/prepare-0.6.27.sh" "$PROJECT_DIR"
 base64 --decode "$PATCH_B64" | gzip --decompress > "$TEMP_PATCH"
 (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+REFINEMENT_B64="$REPO_DIR/patches/0.6.28/obsidian-telemetry-refinements.patch.gz.b64"
+if [[ -s "$REFINEMENT_B64" ]]; then
+  base64 --decode "$REFINEMENT_B64" | gzip --decompress > "$TEMP_PATCH"
+  (cd "$PROJECT_DIR" && patch --batch --forward --fuzz=0 -p1 -i "$TEMP_PATCH")
+fi
 GRADLE_FILE="$PROJECT_DIR/app/build.gradle.kts"
 MAIN_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MainActivity.java"
 DB_FILE="$PROJECT_DIR/app/src/main/java/com/omnimind/app/MemoryDatabase.java"
@@ -22,4 +27,6 @@ grep -Fq 'generateMemoryWithModelStreaming' "$MAIN_FILE"
 grep -Fq 'confirmCreateBackup' "$MAIN_FILE"
 grep -Fq 'ChamferCardDrawable' "$MAIN_FILE"
 grep -Fq 'neuralPulseView.setThinking(true)' "$MAIN_FILE"
+grep -Fq 'StorageBreakdownView' "$MAIN_FILE"
+grep -Fq 'new TelemetryGaugeView(this)' "$MAIN_FILE"
 echo "Prepared OmniMind 0.6.28: Obsidian Telemetry native View layer; SQLite v5 and existing engines preserved."
