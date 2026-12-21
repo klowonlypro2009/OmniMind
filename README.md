@@ -1,6 +1,6 @@
 # OmniMind
 
-## Next build: 0.6.30 — keyboard-safe chat and smarter memory editing
+## Current release: 0.6.30 — keyboard-safe chat and smarter memory editing
 
 - Keep the Home composer above the Android keyboard with explicit edge-to-edge IME insets; hide the bottom navigation dock while typing so the input and draft stay visible.
 - Make folder editing discoverable with a visible Edit action and long-press menu. Rename folders from chat with `Rename folder "School" to "Learning"`; contained memories stay with the folder.
@@ -207,4 +207,4 @@ Each release body must contain `Version-Code: <integer>` and `SHA-256: <64 hex c
 
 ## Current release
 
-OmniMind v0.6.29 — AI-first Home and Vault control (versionCode 35). See the [GitHub release](https://github.com/klowonlypro2009/OmniMind/releases/tag/v0.6.29) for the signed APK and prepared source archive.
+OmniMind v0.6.30 — Keyboard-safe chat and smarter memory editing (versionCode 36). See the [GitHub release](https://github.com/klowonlypro2009/OmniMind/releases/tag/v0.6.30) for the signed APK and prepared source archive.
