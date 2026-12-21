@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.30 — Keyboard-safe chat and smarter memory editing (unreleased)
+
+- Handle Android edge-to-edge keyboard insets explicitly. Lift the Home composer above the IME, hide the bottom dock while the user types, and keep the current conversation scrolled into view.
+- Make folder rename easier to find in Library with a visible Edit action and a long-press menu; add a confirmation-based chat command to rename an existing folder without losing its memories.
+- Add a command that reads a selected memory and suggests a better title based on its actual content. The user must confirm the rename; memory content is never silently rewritten by the title suggestion.
+- Run an isolated on-device proofreading task for new memory creation. Correct only clear spelling, punctuation, capitalization, and grammar errors; preserve meaning, names, facts, numbers, dates, and language. Offer the checked draft or the exact original before saving.
+- Add a memory-editor action to check spelling and suggest a descriptive title. New memories also receive a proofreading review before normal Save.
+- Strengthen task-following prompts and increase the local model's bounded response budget so it completes clear tasks rather than listing generic capabilities.
+- Keep Java and native Android Views, package ID, signing identity, SQLite v5, existing backups, folders, goals, local model files, and updater. No new dependencies or database migration. Proofreading and title suggestions require the optional local AI model.
+
 ## 0.6.29 — AI-first Home and conversational Vault controls (released 2026-12-21)
 
 - Replace the Home dashboard with a focused AI conversation workspace; keep recent memories, goals, and other utilities out of the default Home surface.
